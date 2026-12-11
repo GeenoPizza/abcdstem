@@ -334,6 +334,89 @@ footer p{font-size:13px;text-transform:uppercase;letter-spacing:.2em;color:var(-
 .flinks a{color:var(--neutral-500);text-decoration:none;transition:color .2s}
 .flinks a:hover{color:var(--accent)}
 .ver{font-size:10px;color:#2a2a2a;margin-bottom:16px}
+
+/* ── Batterista Online Tools / inLoop visual system ── */
+:root{
+  --bg:#101216;--surface:rgba(255,255,255,.045);--border:rgba(255,255,255,.105);
+  --accent:#35e0c1;--accent2:#159c83;--accent3:#146b82;
+  --text:#f5f7fb;--neutral-400:#aeb8c7;--neutral-500:#8995a5;--neutral-600:#647083;
+}
+body{
+  background:radial-gradient(ellipse at 50% -18%,rgba(73,168,255,.16),transparent 54%),#101216;
+  color:var(--text);padding:28px 20px 64px;
+}
+.app{max-width:1120px;gap:18px}
+.header{padding:8px 2px 20px;border-bottom-color:rgba(255,255,255,.1)}
+.logo h1{font-size:clamp(1.7rem,4vw,2.25rem);letter-spacing:-.045em}
+.logo h1 .method{color:#aeb8c7;font-weight:500}
+.logo h1 .stem{color:var(--accent);font-weight:750}
+.logo-sub{font-size:13px;color:#9aa5b5;font-weight:400}
+.header-right a{color:#a9c8ec}
+#upload-strip,#mixer-card,#ch-card{
+  border:1px solid rgba(255,255,255,.105);
+  border-radius:21px;
+  background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.025));
+  box-shadow:0 18px 54px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035);
+  backdrop-filter:blur(16px);
+}
+#upload-strip{overflow:hidden}
+#state-idle{min-height:145px;padding:24px 26px}
+.idle-icon{width:50px;height:50px;display:grid;place-items:center;border:1px solid rgba(53,224,193,.3);border-radius:16px;background:rgba(53,224,193,.1);font-size:24px}
+.idle-title{font-size:17px;font-weight:700;letter-spacing:-.02em}
+.idle-sub{font-size:13px;color:#9aa5b5}
+.idle-arrow{color:var(--accent);font-size:20px}
+.idle-warn{padding:11px 26px;background:rgba(53,224,193,.035);border-top-color:rgba(53,224,193,.1);color:#9aa5b5;font-size:12px}
+#state-processing,#state-error{padding:22px 26px}
+.s-title{font-size:15px}
+.s-sub{font-size:13px;color:#aab6c6}
+.prog-track{height:4px;background:rgba(255,255,255,.08)}
+.prog-fill{background:linear-gradient(90deg,#35e0c1,#49a8ff,#a78bfa)}
+.pill{font-size:11px;padding:5px 10px}
+#mixer-card{padding:20px}
+#waveform-wrap{border-radius:16px;background:linear-gradient(180deg,rgba(4,7,12,.92),rgba(13,17,24,.96));border-color:rgba(255,255,255,.1)}
+#waveform-canvas{height:90px}
+#transport{gap:14px}
+.time-display{font-size:1.75rem;color:#9cf0dc}
+#mixer-card.powered .time-display{color:#9cf0dc}
+.time-dur{color:#8995a5}
+#mixer-card.powered .time-dur{color:#8995a5}
+#track-name{color:#aeb8c7}
+.tbn{height:42px;border-radius:11px;border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.045);color:#aeb8c7}
+#mixer-card.powered .tbn{border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.045);color:#aeb8c7}
+#mixer-card.powered .tbn:hover{background:rgba(255,255,255,.09);color:#fff}
+#mixer-card.powered #btn-play{background:linear-gradient(135deg,#159c83,#146b82);border-color:rgba(53,224,193,.5);box-shadow:0 8px 24px rgba(32,160,150,.2)}
+#mixer-card.powered #btn-play:hover{background:linear-gradient(135deg,#1aaf94,#187d96)}
+#mixer-card.powered #btn-new{border-color:rgba(53,224,193,.35);background:rgba(53,224,193,.1);color:#9cf0dc}
+#ch-card{padding:20px}
+.ch-scroll-outer{margin:-20px;padding:20px}
+.ch{border-radius:15px;background:rgba(4,8,14,.34);border-color:rgba(255,255,255,.1);padding:12px 8px 14px}
+.ch-master{border-radius:15px;background:rgba(4,8,14,.42);border-color:rgba(255,255,255,.14);padding:12px 8px 14px}
+.ch-display{border-radius:10px}
+.fader-track{background:rgba(255,255,255,.09)}
+.fader-thumb{border-radius:7px}
+.btn-sm,.btn-dl-stem{border-radius:7px}
+.btn-sm{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.1);color:#aeb8c7}
+.btn-dl-stem{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.1);color:#aeb8c7}
+.pan-knob-track{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+#export-toast{border-radius:13px;backdrop-filter:blur(16px)}
+footer{border-top-color:rgba(255,255,255,.1);padding-top:18px}
+footer p{font-size:11px;letter-spacing:.13em;color:#778292}
+.flinks a{color:#9aa8bb}
+.ver{color:#566174}
+@media(max-width:680px){
+  body{padding:18px 12px 44px}
+  .app{gap:13px}
+  .header{align-items:flex-start}
+  #state-idle{padding:18px 16px;gap:12px}
+  .idle-title{font-size:15px}
+  .idle-warn{padding:10px 16px}
+  #mixer-card,#ch-card{padding:14px}
+  .ch-scroll-outer{margin:-14px;padding:14px}
+  #transport{align-items:flex-start}
+  #transport-left{width:100%;flex-basis:100%}
+  #transport-right{width:100%}
+}
+
 </style>
 </head>
 <body>
@@ -343,7 +426,7 @@ footer p{font-size:13px;text-transform:uppercase;letter-spacing:.2em;color:var(-
   <div class="header">
     <div class="logo">
       <h1><span class="la">A</span><span class="lb">B</span><span class="lc">C</span><span class="ld">D</span><span class="method">method:<span class="stem">stem</span></span></h1>
-      <div class="logo-sub">Separatore stem AI · batterista.online</div>
+      <div class="logo-sub">Separazione audio AI · Batterista Online Tools</div>
     </div>
     <div class="header-right">
       <span style="color:var(--neutral-600)">Prodotto da</span> <a href="https://batterista.online" target="_blank">batterista.online</a>
@@ -373,7 +456,7 @@ footer p{font-size:13px;text-transform:uppercase;letter-spacing:.2em;color:var(-
       </div>
       <div class="idle-arrow">→</div>
     </div>
-    <div class="idle-warn">⏱ L'analisi del brano richiede <b style="color:#c9a03a">2–5 minuti</b>. Puoi lasciare la tab in background — riceverai una <b style="color:#c9a03a">notifica</b> quando le tracce sono pronte.</div>
+    <div class="idle-warn">⏱ Il primo avvio può richiedere un po’ di attesa. Poi il motore AI separa il brano in quattro tracce: batteria, basso, altri strumenti e voce.</div>
 
     <div id="state-processing">
       <div class="proc-row">
@@ -572,11 +655,33 @@ async function go(file){
   }
 }
 
+// ── Server readiness: il servizio gratuito può essere in pausa ────────────────
+async function waitForServer(spaceUrl){
+  const started=Date.now(),timeoutMs=150000;
+  let attempt=0;
+  while(Date.now()-started<timeoutMs){
+    attempt++;
+    setSt("Avvio del motore AI…",attempt===1?"Il servizio potrebbe essere in pausa. Lo sto riattivando automaticamente.":"Attendo che il server sia pronto…",true);
+    try{
+      const controller=new AbortController();
+      const timeout=setTimeout(()=>controller.abort(),10000);
+      const response=await fetch(spaceUrl+"/",{method:"GET",cache:"no-store",signal:controller.signal});
+      clearTimeout(timeout);
+      if(response.ok)return;
+    }catch(_){}
+    await new Promise(resolve=>setTimeout(resolve,Math.min(5000,1500+attempt*500)));
+  }
+  throw new Error("Il server di analisi non si è avviato entro 2 minuti e mezzo. Il servizio gratuito potrebbe essere temporaneamente indisponibile. Riprova tra poco.");
+}
+
 // ── Separation ────────────────────────────────────────────────────────────────
 async function separateStems(file){
   const ctx=getCtx();
   const spaceUrl=`https://${spaceId.replace("/","-")}.hf.space`;
 
+  pill("p-connect","on");pill("p-upload","");
+  setSt("Verifica del server…","",true);
+  await waitForServer(spaceUrl);
   pill("p-connect","done");pill("p-upload","on");
   setSt("Invio brano al server…","Caricamento in corso",true);
 
@@ -592,14 +697,10 @@ async function separateStems(file){
   setSt("Analisi del brano in corso…","Il server sta elaborando le tracce — ci vuole qualche minuto",true);
 
   const aiStart=Date.now();
-  const phases=["Analisi della struttura ritmica…","Isolamento della batteria…","Isolamento del basso…","Isolamento della voce…","Isolamento degli strumenti…","Rifinitura delle tracce…","Ancora un momento…"];
-  let phaseIdx=0;
   const timerInterval=setInterval(()=>{
     const el=Math.floor((Date.now()-aiStart)/1000),m=Math.floor(el/60),s=el%60;
-    $("s-sub").textContent=`${phases[phaseIdx%phases.length]} — ${m>0?m+"m "+s+"s":s+"s"} trascorsi`;
-    phaseIdx++;
-    const p=$("prog");p.classList.remove("slide");p.style.width=Math.min(75,(el/120)*75)+"%";
-  },4000);
+    $("s-sub").textContent=`Elaborazione AI in corso · ${m>0?m+"m "+s+"s":s+"s"} trascorsi`;
+  },1000);
 
   let predictData;
   try{
