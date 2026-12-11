@@ -1,9 +1,6 @@
 name: Keep Hugging Face Space awake
 
 on:
-  push:
-    paths:
-      - ".github/workflows/hf-space-keepalive.yml"
   schedule:
     - cron: "17 6 * * *"
   workflow_dispatch:
