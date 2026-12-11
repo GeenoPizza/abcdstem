@@ -197,13 +197,19 @@ async function separateBuffer(audioBuffer, onProgress) {
         const sourceOffset = (stem * 2 + channel) * N_SAMPLES;
         const destination = output[stem][channel];
         for (let i = 0; i < validLength; i++) {
-          destination[start + i] += data[sourceOffset + i] * windowData[i];
+          let weight = windowData[i];
+          if (chunk === 0 && i < OVERLAP) weight = 1;
+          if (chunk === chunkCount - 1 && i >= N_SAMPLES - OVERLAP) weight = 1;
+          destination[start + i] += data[sourceOffset + i] * weight;
         }
       }
     }
 
     for (let i = 0; i < validLength; i++) {
-      weights[start + i] += windowData[i];
+      let weight = windowData[i];
+      if (chunk === 0 && i < OVERLAP) weight = 1;
+      if (chunk === chunkCount - 1 && i >= N_SAMPLES - OVERLAP) weight = 1;
+      weights[start + i] += weight;
     }
 
     onProgress?.({
@@ -237,11 +243,9 @@ async function separateBuffer(audioBuffer, onProgress) {
   }
 }
 
-window.BOStemEngine = {
-  async separate(file, onProgress) {
-    onProgress?.({ stage: "decode" });
-    const audio = await decodeAt44100(file);
-    onProgress?.({ stage: "separation-start" });
-    return await separateBuffer(audio, onProgress);
-  }
-};
+export async function separate(file, onProgress) {
+  onProgress?.({ stage: "decode" });
+  const audio = await decodeAt44100(file);
+  onProgress?.({ stage: "separation-start" });
+  return await separateBuffer(audio, onProgress);
+}
