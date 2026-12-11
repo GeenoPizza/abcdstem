@@ -1,0 +1,50 @@
+name: Validate local stem engine
+
+on:
+  push:
+    branches: [demucs-onnx-local]
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "stem-engine.js"
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check engine module syntax
+        run: node --check stem-engine.js
+      - name: Check inline application script syntax
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class Scripts(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.capture = False
+                  self.parts = []
+                  self.current = []
+              def handle_starttag(self, tag, attrs):
+                  if tag == "script" and not dict(attrs).get("src"):
+                      self.capture = True
+                      self.current = []
+              def handle_data(self, data):
+                  if self.capture:
+                      self.current.append(data)
+              def handle_endtag(self, tag):
+                  if tag == "script" and self.capture:
+                      self.parts.append("".join(self.current))
+                      self.capture = False
+          parser = Scripts()
+          parser.feed(Path("index.html").read_text(encoding="utf-8"))
+          if not parser.parts:
+              raise SystemExit("No inline application script found")
+          Path("/tmp/app-inline.js").write_text(parser.parts[-1], encoding="utf-8")
+          PY
+          node --check /tmp/app-inline.js
