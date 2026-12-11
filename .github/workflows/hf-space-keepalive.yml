@@ -1,0 +1,39 @@
+name: Keep Hugging Face Space awake
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hf-space-keepalive
+  cancel-in-progress: true
+
+jobs:
+  ping-space:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Wake Space and wait until ready
+        shell: bash
+        run: |
+          URL="https://geeno-pizza-abcdstem.hf.space/"
+          echo "Controllo Hugging Face Space: $URL"
+
+          for attempt in $(seq 1 10); do
+            CODE=$(curl -L -sS -o /tmp/hf-response.txt -w "%{http_code}" --max-time 25 "$URL" || true)
+            echo "Tentativo $attempt: HTTP ${CODE:-nessuna risposta}"
+
+            if [ "$CODE" = "200" ]; then
+              echo "Space raggiungibile."
+              exit 0
+            fi
+
+            sleep 20
+          done
+
+          echo "Space non pronto dopo i tentativi. Il ping potrebbe comunque aver avviato il risveglio."
+          exit 1
