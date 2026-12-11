@@ -33,73 +33,127 @@ function openModelDB() {
   });
 }
 
+const CACHE_CHUNK_BYTES = 8 * 1024 * 1024;
+
+async function idbGet(store, key) {
+  return await new Promise((resolve, reject) => {
+    const req = store.get(key);
+    req.onsuccess = () => resolve(req.result ?? null);
+    req.onerror = () => reject(req.error);
+  });
+}
+
 async function readCachedModel() {
+  let db;
   try {
-    const db = await openModelDB();
-    return await new Promise(resolve => {
-      const req = db.transaction("models", "readonly").objectStore("models").get(MODEL_KEY);
-      req.onsuccess = () => resolve(req.result || null);
-      req.onerror = () => resolve(null);
-    });
-  } catch (_) {
+    db = await openModelDB();
+    const store = db.transaction("models", "readonly").objectStore("models");
+    const meta = await idbGet(store, MODEL_KEY + ":meta");
+    if (!meta || meta.version !== 2 || !meta.chunkCount || !meta.size) return null;
+
+    const assembled = new Uint8Array(meta.size);
+    for (let i = 0; i < meta.chunkCount; i++) {
+      const chunk = await new Promise((resolve, reject) => {
+        const tx = db.transaction("models", "readonly");
+        const req = tx.objectStore("models").get(MODEL_KEY + ":chunk:" + i);
+        req.onsuccess = () => resolve(req.result ?? null);
+        req.onerror = () => reject(req.error);
+      });
+      if (!chunk || chunk.byteLength === 0) {
+        console.warn("Cached model is incomplete; downloading a fresh copy.");
+        return null;
+      }
+      assembled.set(new Uint8Array(chunk), i * meta.chunkSize);
+    }
+    console.info("Loaded model from IndexedDB in", meta.chunkCount, "chunks.");
+    return assembled.buffer;
+  } catch (err) {
+    console.warn("Could not read cached model; it will be downloaded again.", err);
     return null;
+  } finally {
+    db?.close();
   }
 }
 
 async function cacheModel(buffer) {
+  let db;
   try {
-    const db = await openModelDB();
+    db = await openModelDB();
+    const chunkCount = Math.ceil(buffer.byteLength / CACHE_CHUNK_BYTES);
     await new Promise((resolve, reject) => {
       const tx = db.transaction("models", "readwrite");
-      tx.objectStore("models").put(buffer, MODEL_KEY);
+      const store = tx.objectStore("models");
+      for (let i = 0; i < chunkCount; i++) {
+        const start = i * CACHE_CHUNK_BYTES;
+        store.put(buffer.slice(start, Math.min(start + CACHE_CHUNK_BYTES, buffer.byteLength)),
+          MODEL_KEY + ":chunk:" + i);
+      }
+      store.put({
+        version: 2,
+        size: buffer.byteLength,
+        chunkSize: CACHE_CHUNK_BYTES,
+        chunkCount
+      }, MODEL_KEY + ":meta");
       tx.oncomplete = resolve;
       tx.onerror = () => reject(tx.error);
       tx.onabort = () => reject(tx.error);
     });
+    console.info("Cached model in IndexedDB:", chunkCount, "chunks.");
   } catch (err) {
     console.warn("Model cache unavailable; it will be downloaded again next time.", err);
+  } finally {
+    db?.close();
   }
 }
 
 async function downloadModel(onProgress) {
+  console.info("Downloading Demucs ONNX model:", MODEL_URL);
   const response = await fetch(MODEL_URL, { mode: "cors" });
   if (!response.ok) throw new Error("Download modello non riuscito (HTTP " + response.status + "). Riprova.");
-  if (!response.body) {
+  const total = Number(response.headers.get("content-length")) || 0;
+  if (!response.body || !total) {
     const buffer = await response.arrayBuffer();
-    onProgress?.({ stage: "download", percent: 100 });
+    onProgress?.({ stage: "download", percent: 100, received: buffer.byteLength, total: buffer.byteLength });
+    console.info("Model download complete:", buffer.byteLength, "bytes.");
     return buffer;
   }
-  const total = Number(response.headers.get("content-length")) || 0;
+
+  // Allocate once and copy each network chunk directly into the final buffer.
+  // This avoids keeping both all network chunks and a second 166 MB copy in RAM.
+  const joined = new Uint8Array(total);
   const reader = response.body.getReader();
-  const chunks = [];
   let received = 0;
   while (true) {
     const { done, value } = await reader.read();
     if (done) break;
-    chunks.push(value);
+    if (received + value.byteLength > joined.byteLength) {
+      throw new Error("Il download del modello ha superato la dimensione dichiarata.");
+    }
+    joined.set(value, received);
     received += value.byteLength;
     onProgress?.({
       stage: "download",
-      percent: total ? Math.min(100, Math.round(received / total * 100)) : null,
+      percent: Math.min(100, Math.round(received / total * 100)),
       received,
       total
     });
   }
-  const joined = new Uint8Array(received);
-  let offset = 0;
-  for (const chunk of chunks) {
-    joined.set(chunk, offset);
-    offset += chunk.byteLength;
+  if (received !== total) {
+    throw new Error("Download del modello incompleto (" + received + " di " + total + " byte). Ricarica e riprova.");
   }
+  console.info("Model download complete:", received, "bytes.");
   return joined.buffer;
 }
 
 async function getSession(onProgress) {
   if (sessionPromise) return sessionPromise;
   sessionPromise = (async () => {
-    ort.env.wasm.numThreads = window.crossOriginIsolated
-      ? Math.max(1, Math.min(navigator.hardwareConcurrency || 2, 4))
-      : 1;
+    // Keep a single WASM thread for the initial compatibility/memory test.
+    ort.env.wasm.numThreads = 1;
+
+    console.info("ONNX Runtime version:", ort.env.versions?.web);
+    console.info("Cross-origin isolated:", window.crossOriginIsolated);
+    console.info("WASM threads:", ort.env.wasm.numThreads);
 
     let model = await readCachedModel();
     if (model) {
@@ -107,14 +161,22 @@ async function getSession(onProgress) {
     } else {
       onProgress?.({ stage: "download", percent: 0 });
       model = await downloadModel(onProgress);
-      await cacheModel(model.slice(0));
+      await cacheModel(model);
     }
 
+    console.info("Creating ONNX inference session. Model bytes:", model.byteLength);
     onProgress?.({ stage: "initializing" });
-    return await ort.InferenceSession.create(model, {
-      executionProviders: ["wasm"],
-      graphOptimizationLevel: "all"
-    });
+    try {
+      const session = await ort.InferenceSession.create(model, {
+        executionProviders: ["wasm"],
+        graphOptimizationLevel: "all"
+      });
+      console.info("ONNX inference session initialized.");
+      return session;
+    } catch (err) {
+      console.error("ONNX session initialization failed:", err);
+      throw err;
+    }
   })().catch(err => {
     sessionPromise = null;
     throw err;
