@@ -6,7 +6,7 @@
  * Model: StemSplitio/htdemucs-onnx (MIT)
  * Runtime/demo approach: StemSplit/demucs-onnx (MIT)
  */
-import * as ort from "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.webgpu.min.mjs";
+import * as ort from "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.all.min.mjs";
 
 // The ESM bundle lives in /dist/esm, while the matching WASM binaries live in /dist.
 ort.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";
@@ -148,22 +148,15 @@ async function downloadModel(onProgress) {
 async function getSession(onProgress) {
   if (sessionPromise) return sessionPromise;
   sessionPromise = (async () => {
-    // WebGPU is the primary backend. WASM remains available only as an operator fallback.
+    // Prefer WebGL for older mobile GPUs; WASM handles unsupported operators and devices without WebGL.
     ort.env.wasm.numThreads = 1;
 
     console.info("ONNX Runtime version:", ort.env.versions?.web);
     console.info("Cross-origin isolated:", window.crossOriginIsolated);
     console.info("WASM threads:", ort.env.wasm.numThreads);
     console.info("WebGPU available:", !!navigator.gpu);
+    console.info("WebGL2 available:", !!document.createElement("canvas").getContext("webgl2"));
 
-    if (!navigator.gpu) {
-      throw new Error("Questo browser non supporta WebGPU. La separazione locale richiede Chrome o Edge aggiornato su un dispositivo compatibile.");
-    }
-    const adapter = await navigator.gpu.requestAdapter({ powerPreference: "high-performance" });
-    if (!adapter) {
-      throw new Error("WebGPU è presente ma non è disponibile una GPU compatibile su questo dispositivo.");
-    }
-    console.info("WebGPU adapter acquired.");
 
     let model = await readCachedModel();
     if (model) {
@@ -178,7 +171,7 @@ async function getSession(onProgress) {
     onProgress?.({ stage: "initializing" });
     try {
       const session = await ort.InferenceSession.create(model, {
-        executionProviders: ["webgpu", "wasm"],
+        executionProviders: ["webgl", "wasm"],
         graphOptimizationLevel: "basic",
         extra: {
           "optimization.disable_specified_optimizers": "ConstantFolding"
