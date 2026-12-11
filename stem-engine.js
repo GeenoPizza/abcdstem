@@ -6,7 +6,7 @@
  * Model: StemSplitio/htdemucs-onnx (MIT)
  * Runtime/demo approach: StemSplit/demucs-onnx (MIT)
  */
-import * as ort from "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.all.min.mjs";
+import * as ort from "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.min.mjs";
 
 // The ESM bundle lives in /dist/esm, while the matching WASM binaries live in /dist.
 ort.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";
