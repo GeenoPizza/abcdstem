@@ -23,7 +23,7 @@ jobs:
       - name: Wake Space and wait until ready
         shell: bash
         run: |
-          URL="https://geeno-pizza-abcdstem.hf.space/"
+          URL="https://geenopizza-abcdstem.hf.space/"
           echo "Controllo Hugging Face Space: $URL"
 
           for attempt in $(seq 1 10); do
