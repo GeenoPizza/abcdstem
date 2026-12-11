@@ -399,6 +399,8 @@ body{padding:18px 10px 30px}.app{gap:12px}.header{padding:8px 0 16px}
 .stem-waveforms{display:flex;flex-direction:column;gap:0;padding:7px 12px}
 .stem-wave-row{height:39px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.055);min-width:0}
 .stem-wave-row:last-child{border-bottom:0}
+.stem-wave-row{transition:opacity .2s ease}
+.stem-wave-row.dimmed{opacity:.34}
 .stem-wave-label{width:55px;flex:0 0 55px;font:700 9px 'DM Mono',monospace;letter-spacing:.11em;color:var(--wave-color);opacity:.9}
 .stem-wave{display:block;flex:1;min-width:0;height:30px;cursor:pointer}
 .progress-meta{font-size:11px;color:#8995a5;text-align:right;font-variant-numeric:tabular-nums;margin-top:-3px}
@@ -456,7 +458,16 @@ body{padding:18px 10px 30px}.app{gap:12px}.header{padding:8px 0 16px}
       </div>
       <div class="idle-arrow">→</div>
     </div>
-    <div class="idle-warn">⏱ L'analisi del brano richiede <b style="color:#c9a03a">2–5 minuti</b>. Puoi lasciare la tab in background — riceverai una <b style="color:#c9a03a">notifica</b> quando le tracce sono pronte.</div>
+    <div class="idle-warn">L'analisi richiede alcuni minuti. Puoi lasciare questa scheda aperta mentre lavoro.</div>
+
+    <div id="state-loaded" style="display:none;align-items:center;gap:12px;padding:12px 18px">
+      <div style="width:34px;height:34px;flex:0 0 34px;border-radius:10px;display:grid;place-items:center;background:rgba(53,224,193,.12);color:#35e0c1;font-size:17px">✓</div>
+      <div style="min-width:0;flex:1">
+        <div style="font-size:13px;font-weight:700;color:#f5f7fb">Brano caricato</div>
+        <div id="loaded-file" style="font-size:12px;color:#9aa5b5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div>
+      </div>
+      <button id="btn-loaded-new" type="button" style="border:1px solid rgba(53,224,193,.25);background:rgba(53,224,193,.08);color:#8cf3df;border-radius:9px;padding:8px 11px;font:600 11px 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap">Nuovo brano</button>
+    </div>
 
     <div id="state-processing">
       <div class="proc-row">
@@ -489,8 +500,8 @@ body{padding:18px 10px 30px}.app{gap:12px}.header{padding:8px 0 16px}
     <div id="waveform-wrap" class="stem-waveforms">
       <div class="stem-wave-row" data-stem="drums"><span class="stem-wave-label">DRUMS</span><canvas class="stem-wave" data-stem="drums"></canvas></div>
       <div class="stem-wave-row" data-stem="bass"><span class="stem-wave-label">BASS</span><canvas class="stem-wave" data-stem="bass"></canvas></div>
-      <div class="stem-wave-row" data-stem="vocals"><span class="stem-wave-label">VOCALS</span><canvas class="stem-wave" data-stem="vocals"></canvas></div>
       <div class="stem-wave-row" data-stem="other"><span class="stem-wave-label">OTHER</span><canvas class="stem-wave" data-stem="other"></canvas></div>
+      <div class="stem-wave-row" data-stem="vocals"><span class="stem-wave-label">VOCALS</span><canvas class="stem-wave" data-stem="vocals"></canvas></div>
     </div>
 
     <div id="transport">
@@ -557,14 +568,16 @@ const effGain=s=>{if(effMuted(s)||masterMuted)return 0;const sv=Math.pow(s.volum
 function getCtx(){if(!audioCtx){audioCtx=new(window.AudioContext||window.webkitAudioContext)();masterGain=audioCtx.createGain();masterGain.connect(audioCtx.destination);}return audioCtx;}
 
 // ── Upload strip state ────────────────────────────────────────────────────────
-function setUploadState(s){ // 'idle' | 'processing' | 'error'
+function setUploadState(s){ // 'idle' | 'processing' | 'loaded' | 'error'
   const idle=$("state-idle"), proc=$("state-processing"), err=$("state-error");
-  const warn=document.querySelector(".idle-warn");
-  idle.style.display        = s==='idle'       ? 'flex'  : 'none';
-  if(warn) warn.style.display= s==='idle'       ? 'block' : 'none';
+  const loaded=$("state-loaded"), warn=document.querySelector(".idle-warn");
+  idle.style.display = s==='idle' ? 'flex' : 'none';
+  if(warn) warn.style.display = s==='idle' ? 'block' : 'none';
+  if(loaded) loaded.style.display = s==='loaded' ? 'flex' : 'none';
   proc.classList.toggle("visible", s==='processing');
-  err.classList.toggle("visible",  s==='error');
+  err.classList.toggle("visible", s==='error');
   $("upload-strip").classList.toggle("processing", s==='processing');
+  $("upload-strip").classList.toggle("loaded", s==='loaded');
 }
 
 // ── Init ──────────────────────────────────────────────────────────────────────
@@ -599,6 +612,7 @@ function initUI(){
     clearSession();
     $("session-banner").classList.remove("visible");
   };
+  $("btn-loaded-new").onclick=()=>$("btn-new").click();
 
   // Costruisce i canali "spenti" subito
   buildChannels();
@@ -771,7 +785,8 @@ function buildMixer(bufMap){
   $("mixer-card").classList.add("powered");
   $("track-name").textContent=trackName;
   $("tdur").textContent="/ "+fmt(totalDur);
-  setUploadState("idle"); // torna alla strip compatta
+  setUploadState("loaded"); // mostra il brano caricato, non il prompt di upload
+  $("loaded-file").textContent=trackName;
   powerOnChannels();      // accende i canali senza ricostruirli
   drawWave();
   saveSession();
@@ -810,13 +825,14 @@ function drawWave(){
     c.fillStyle="rgba(255,255,255,.035)";c.fillRect(0,H/2-.5,W,1);
     if(!powered||!stem?.waveform?.length)return;
     const wave=stem.waveform,bw=1.35,gap=.85,total=Math.floor(W/(bw+gap)),playX=prog*W;
+    c.globalAlpha=effMuted(stem)?.2:1;
     for(let i=0;i<total;i++){
       const v=wave[Math.floor(i/total*wave.length)]||0;
       const bh=Math.max(1,v*H*.88),x=i*(bw+gap),y=(H-bh)/2;
       c.fillStyle=x<playX?color:color+"66";
       c.beginPath();if(c.roundRect)c.roundRect(x,y,bw,bh,.7);else c.rect(x,y,bw,bh);c.fill();
     }
-    c.fillStyle=color;c.globalAlpha=.95;c.fillRect(playX,2,1.2,H-4);c.globalAlpha=1;
+    c.fillStyle=color;c.globalAlpha=effMuted(stem)?.28:.95;c.fillRect(playX,2,1.2,H-4);c.globalAlpha=1;
   });
 }
 document.querySelectorAll(".stem-wave").forEach(canvas=>{
@@ -1052,6 +1068,11 @@ function refreshMuteSoloUI(){
   const mmut=$("btn-mmut");
   if(mmut){mmut.style.borderColor=mu?"#f97316":"var(--border)";mmut.style.background=mu?"rgba(249,115,22,0.18)":"var(--surface)";mmut.style.color=mu?"#f97316":"var(--neutral-500)";mmut.textContent=mu?"MUTE":"MASTER";}
   $("solo-ban").style.display=hasSolo()?"flex":"none";
+  document.querySelectorAll(".stem-wave-row").forEach(row=>{
+    const stem=stems.find(x=>x.id===row.dataset.stem);
+    row.classList.toggle("dimmed",!!stem&&effMuted(stem));
+  });
+  drawWave();
 }
 
 // ── Fader ─────────────────────────────────────────────────────────────────────
