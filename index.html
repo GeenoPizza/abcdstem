@@ -10,6 +10,7 @@
 <link rel="manifest" href="data:application/json,%7B%22name%22%3A%22ABCD%20Method%3A%20Stem%22%2C%22short_name%22%3A%22ABCD%20Stem%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230b0d0e%22%2C%22theme_color%22%3A%22%235dda9d%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520192%2520192%27%253E%253Crect%2520width%3D%27192%27%2520height%3D%27192%27%2520rx%3D%2740%27%2520fill%3D%27%25230b0d0e%27%2F%253E%253Ctext%2520x%3D%2710%27%2520y%3D%27130%27%2520font-family%3D%27Georgia%2Cserif%27%2520font-size%3D%27110%27%2520font-weight%3D%27700%27%253E%253Ctspan%2520fill%3D%27%252388a7d0%27%253EA%253C%2Ftspan%253E%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D"/>
 <meta name="theme-color" content="#5dda9d"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="ABCD Stem"/>
 <style>
@@ -640,7 +641,7 @@ async function go(file){
 
 // ── Separation ────────────────────────────────────────────────────────────────
 async function separateStems(file){
-  const engine = await import("./stem-engine.js?v=145aa8e");
+  const engine = await import("./stem-engine.js?v=37cd25b");
   pill("p-connect","on");pill("p-upload","");pill("p-ai","");pill("p-dec","");
   setSt("Preparazione motore locale…","",true);
 
