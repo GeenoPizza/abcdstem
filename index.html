@@ -808,7 +808,7 @@ function drawWave(){
     const c=canvas.getContext("2d");c.setTransform(dpr,0,0,dpr,0,0);
     const W=rect.width,H=rect.height;c.clearRect(0,0,W,H);
     c.fillStyle="rgba(255,255,255,.035)";c.fillRect(0,H/2-.5,W,1);
-    if(!powered||!stem?.waveform?.length)continue;
+    if(!powered||!stem?.waveform?.length)return;
     const wave=stem.waveform,bw=1.35,gap=.85,total=Math.floor(W/(bw+gap)),playX=prog*W;
     for(let i=0;i<total;i++){
       const v=wave[Math.floor(i/total*wave.length)]||0;
