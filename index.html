@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>ABCD Method: Stem — Batterista Online</title>
+<title>inStem | Batterista Online</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js"></script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0d0e'/%3E%3Ctext x='2' y='22' font-family='Georgia,serif' font-size='19' font-weight='700'%3E%3Ctspan fill='%2388a7d0'%3EA%3C/tspan%3E%3Ctspan fill='%23c2b68a'%3EB%3C/tspan%3E%3Ctspan fill='%23d9a88a'%3EC%3C/tspan%3E%3Ctspan fill='%238ab7aa'%3ED%3C/tspan%3E%3C/text%3E%3C/svg%3E"/>
 <link rel="manifest" href="data:application/json,%7B%22name%22%3A%22ABCD%20Method%3A%20Stem%22%2C%22short_name%22%3A%22ABCD%20Stem%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230b0d0e%22%2C%22theme_color%22%3A%22%235dda9d%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520192%2520192%27%253E%253Crect%2520width%3D%27192%27%2520height%3D%27192%27%2520rx%3D%2740%27%2520fill%3D%27%25230b0d0e%27%2F%253E%253Ctext%2520x%3D%2710%27%2520y%3D%27130%27%2520font-family%3D%27Georgia%2Cserif%27%2520font-size%3D%27110%27%2520font-weight%3D%27700%27%253E%253Ctspan%2520fill%3D%27%252388a7d0%27%253EA%253C%2Ftspan%253E%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D"/>
-<meta name="theme-color" content="#5dda9d"/>
+<meta name="theme-color" content="#35e0c1"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-<meta name="apple-mobile-web-app-title" content="ABCD Stem"/>
+<meta name="apple-mobile-web-app-title" content="inStem"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -334,6 +334,126 @@ footer p{font-size:13px;text-transform:uppercase;letter-spacing:.2em;color:var(-
 .flinks a{color:var(--neutral-500);text-decoration:none;transition:color .2s}
 .flinks a:hover{color:var(--accent)}
 .ver{font-size:10px;color:#2a2a2a;margin-bottom:16px}
+
+/* ── inStem visual refresh: inLoop family ── */
+:root{
+  --bg:#101216;
+  --surface:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.028));
+  --border:rgba(255,255,255,.105);
+  --accent:#35e0c1;
+  --accent2:#49a8ff;
+  --accent3:#a78bfa;
+  --text:#f5f7fb;
+  --neutral-400:#aeb8c7;
+  --neutral-500:#8995a5;
+  --neutral-600:#667181;
+}
+body{
+  background:radial-gradient(ellipse at 50% -18%,rgba(73,168,255,.18),transparent 54%),#101216;
+  padding:28px 16px 42px;
+  color:var(--text);
+}
+.app{max-width:920px;gap:16px}
+.header{
+  justify-content:center;
+  padding:12px 0 20px;
+  border-bottom:1px solid rgba(255,255,255,.09);
+}
+.logo{text-align:center}
+.logo h1{
+  color:#f7f9fc;
+  font-size:clamp(38px,7vw,48px);
+  font-weight:400;
+  letter-spacing:-.065em;
+}
+.logo h1 .brand-in{font-weight:400;color:#f7f9fc}
+.logo h1 .brand-stem{
+  font-weight:800;
+  background:linear-gradient(100deg,#35e0c1 5%,#49a8ff 48%,#a78bfa 82%,#ff9a76);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.logo-sub{font-size:13px;color:#8995a5;margin-top:8px;font-weight:500;letter-spacing:.015em}
+.header-right{display:none}
+#session-banner,#upload-strip,#mixer-card,#ch-card{
+  border:1px solid rgba(255,255,255,.105);
+  border-radius:22px;
+  background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.028));
+  box-shadow:0 20px 60px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035);
+  backdrop-filter:blur(16px);
+}
+#session-banner{padding:16px 20px}
+#upload-strip{overflow:hidden}
+#state-idle{padding:25px 24px;gap:18px;min-height:112px}
+.idle-icon{
+  width:52px;height:52px;display:grid;place-items:center;
+  border:1px solid rgba(53,224,193,.34);border-radius:16px;
+  color:#35e0c1;background:rgba(53,224,193,.12);font-size:24px;
+}
+.idle-title{font-size:16px;font-weight:700;color:#f5f7fb}
+.idle-sub{font-size:13px;color:#9aa5b5}
+.idle-arrow{font-size:22px;color:#35e0c1}
+.idle-warn{
+  padding:11px 22px;background:rgba(244,198,106,.055);
+  border-top:1px solid rgba(244,198,106,.12);color:#aeb8c7;font-size:12px;
+}
+#state-processing,#state-error{padding:20px 22px}
+.s-title{font-size:15px}
+.s-sub{font-size:13px}
+.spinner{border-color:rgba(53,224,193,.15);border-top-color:#35e0c1}
+.prog-track{height:4px;background:rgba(255,255,255,.08)}
+.prog-fill{background:linear-gradient(90deg,#35e0c1,#49a8ff,#a78bfa)}
+.pill{font-size:10px;border-radius:8px;padding:5px 9px}
+.pill.on{border-color:rgba(53,224,193,.4);color:#8cf3df;background:rgba(53,224,193,.1)}
+#mixer-card{padding:20px;border-radius:22px;gap:16px}
+#mixer-card.powered{box-shadow:0 20px 60px rgba(0,0,0,.22),0 0 36px rgba(53,224,193,.045)}
+#waveform-wrap{
+  border:1px solid rgba(255,255,255,.1);border-radius:17px;
+  background:linear-gradient(180deg,rgba(4,7,12,.92),rgba(13,17,24,.96));
+}
+#waveform-canvas{height:118px}
+.time-display{font-size:1.75rem}
+#mixer-card.powered .time-display{color:#8cf3df}
+#mixer-card.powered .tbn{border-color:rgba(255,255,255,.13);background:rgba(255,255,255,.045);color:#aeb8c7}
+#mixer-card.powered #btn-play{
+  background:linear-gradient(135deg,#159c83,#146b82);
+  border-color:rgba(53,224,193,.5);color:white;
+  box-shadow:0 8px 24px rgba(32,160,150,.2)
+}
+#mixer-card.powered #btn-new{
+  border-color:rgba(73,168,255,.4);background:rgba(73,168,255,.1);color:#9ed5ff
+}
+#ch-card{padding:20px}
+.ch-scroll-outer{margin:-12px;padding:12px}
+.ch{border-radius:17px;background:rgba(4,8,14,.34);border-color:rgba(255,255,255,.09);padding:12px 8px 13px}
+.ch-master{border-radius:17px;background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.13);padding:12px 8px 13px}
+.ch-display{border-radius:10px}
+.fader-track{background:rgba(255,255,255,.08)}
+.btn-sm,.btn-dl-stem{border-radius:8px}
+.btn-dl-stem{height:27px;font-size:10px}
+#export-toast{border-radius:13px;background:#171c23;border-color:rgba(53,224,193,.3);color:#8cf3df}
+footer{border-color:rgba(255,255,255,.09);padding-top:18px}
+footer p{font-size:11px;letter-spacing:.12em;color:#778292;text-transform:none}
+.flinks{font-size:12px}
+.flinks a:hover{color:#9cf0dc}
+@media(max-width:600px){
+  body{padding:18px 10px 30px}
+  .app{gap:12px}
+  .header{padding:8px 0 16px}
+  #state-idle{padding:19px 15px;gap:12px}
+  .idle-icon{width:44px;height:44px;font-size:21px}
+  .idle-title{font-size:14px}
+  .idle-sub{font-size:11px}
+  .idle-warn{padding:10px 14px;font-size:11px}
+  #mixer-card{padding:13px;border-radius:18px}
+  #ch-card{padding:13px;border-radius:18px}
+  .ch-scroll-outer{margin:-8px;padding:8px}
+  #waveform-canvas{height:94px}
+  .time-display{font-size:1.45rem;min-width:76px}
+  #transport{gap:8px}
+  .tbn{height:38px;padding:0 11px;font-size:12px}
+  .tbn.icon-btn{width:38px}
+}
+
 </style>
 </head>
 <body>
@@ -342,8 +462,8 @@ footer p{font-size:13px;text-transform:uppercase;letter-spacing:.2em;color:var(-
   <!-- Header -->
   <div class="header">
     <div class="logo">
-      <h1><span class="la">A</span><span class="lb">B</span><span class="lc">C</span><span class="ld">D</span><span class="method">method:<span class="stem">stem</span></span></h1>
-      <div class="logo-sub">Separatore stem AI · batterista.online</div>
+      <h1><span class="brand-in">in</span><span class="brand-stem">Stem</span></h1>
+      <div class="logo-sub">Separa il brano. Ascolta ogni dettaglio.</div>
     </div>
     <div class="header-right">
       <span style="color:var(--neutral-600)">Prodotto da</span> <a href="https://batterista.online" target="_blank">batterista.online</a>
@@ -439,13 +559,13 @@ footer p{font-size:13px;text-transform:uppercase;letter-spacing:.2em;color:var(-
   </div>
 
   <footer>
-    <p>Copyright © Batterista Online — Tutti i diritti riservati</p>
+    <p>inStem · uno strumento gratuito</p>
     <div class="flinks">
       <a href="https://batterista.online" target="_blank">www.batterista.online</a>
       <span style="color:var(--neutral-600)">•</span>
       <a id="footer-email" href="#"></a>
     </div>
-    <div class="ver">ABCD Method: Stem v1.2</div>
+    
   </footer>
 </div>
 
