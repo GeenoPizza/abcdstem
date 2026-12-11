@@ -391,6 +391,15 @@ body{padding:18px 10px 30px}.app{gap:12px}.header{padding:8px 0 16px}
 .tbn{height:38px;padding:0 11px;font-size:12px}.tbn.icon-btn{width:38px}
 }
 
+/* Four-track DAW-style waveform overview */
+.stem-waveforms{display:flex;flex-direction:column;gap:0;padding:7px 12px}
+.stem-wave-row{height:39px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.055);min-width:0}
+.stem-wave-row:last-child{border-bottom:0}
+.stem-wave-label{width:55px;flex:0 0 55px;font:700 9px 'DM Mono',monospace;letter-spacing:.11em;color:var(--wave-color);opacity:.9}
+.stem-wave{display:block;flex:1;min-width:0;height:30px;cursor:pointer}
+.progress-meta{font-size:11px;color:#8995a5;text-align:right;font-variant-numeric:tabular-nums;margin-top:-3px}
+@media(max-width:600px){.stem-waveforms{padding:6px 9px}.stem-wave-row{height:34px;gap:8px}.stem-wave-label{width:48px;flex-basis:48px;font-size:8px}.stem-wave{height:26px}}
+
 /* inLoop brand lockup + clean processing status */
 .header{justify-content:center}
 .logo{display:flex;justify-content:center;width:100%;text-align:center}
@@ -423,7 +432,7 @@ body{padding:18px 10px 30px}.app{gap:12px}.header{padding:8px 0 16px}
   <!-- Session banner -->
   <div id="session-banner">
     <div>
-      <div style="font-size:14px;font-weight:600;color:var(--text)">🎛 Sessione attiva</div>
+      <div style="font-size:14px;font-weight:600;color:var(--text)">Sessione attiva</div>
       <div id="session-track-name" style="font-size:12px;color:var(--neutral-500);margin-top:2px"></div>
     </div>
     <div style="display:flex;gap:8px">
@@ -436,7 +445,7 @@ body{padding:18px 10px 30px}.app{gap:12px}.header{padding:8px 0 16px}
   <div id="upload-strip">
     <div id="state-idle">
       <input type="file" id="file-input" accept=".mp3,.wav,.flac,.ogg,.m4a,audio/*"/>
-      <div class="idle-icon">🎵</div>
+      <div class="idle-icon" aria-hidden="true">↑</div>
       <div class="idle-text">
         <div class="idle-title">Trascina il brano qui per separarlo in tracce</div>
         <div class="idle-sub">Clicca per selezionare · MP3, WAV, FLAC, OGG, M4A</div>
@@ -455,7 +464,7 @@ body{padding:18px 10px 30px}.app{gap:12px}.header{padding:8px 0 16px}
         <div id="s-file" style="font-size:11px;color:var(--neutral-600);margin-left:auto;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div>
       </div>
       <div class="prog-track"><div class="prog-fill slide" id="prog"></div></div>
-      <div class="progress-meta" id="progress-meta">Stima indicativa: in attesa di avvio</div>
+      <div class="progress-meta" id="progress-meta">Percentuale stimata, non misurazione reale</div>
       <div class="steps">
         <div class="pill" id="p-connect">Connessione</div>
         <div class="pill" id="p-upload">Caricamento</div>
@@ -465,7 +474,7 @@ body{padding:18px 10px 30px}.app{gap:12px}.header{padding:8px 0 16px}
     </div>
 
     <div id="state-error">
-      <div class="err-title">⚠️ Errore</div>
+      <div class="err-title">Errore</div>
       <div class="err-msg" id="err-msg"></div>
       <button class="btn-retry" id="btn-retry">↩ Riprova</button>
     </div>
@@ -473,8 +482,11 @@ body{padding:18px 10px 30px}.app{gap:12px}.header{padding:8px 0 16px}
 
   <!-- MIXER — sempre visibile, si accende con .powered -->
   <div id="mixer-card">
-    <div id="waveform-wrap">
-      <canvas id="waveform-canvas" width="920" height="78"></canvas>
+    <div id="waveform-wrap" class="stem-waveforms">
+      <div class="stem-wave-row" data-stem="drums"><span class="stem-wave-label">DRUMS</span><canvas class="stem-wave" data-stem="drums"></canvas></div>
+      <div class="stem-wave-row" data-stem="bass"><span class="stem-wave-label">BASS</span><canvas class="stem-wave" data-stem="bass"></canvas></div>
+      <div class="stem-wave-row" data-stem="vocals"><span class="stem-wave-label">VOCALS</span><canvas class="stem-wave" data-stem="vocals"></canvas></div>
+      <div class="stem-wave-row" data-stem="other"><span class="stem-wave-label">OTHER</span><canvas class="stem-wave" data-stem="other"></canvas></div>
     </div>
 
     <div id="transport">
@@ -679,14 +691,14 @@ async function separateStems(file){
   setSt("Analisi del brano in corso…","Il server sta elaborando le tracce — ci vuole qualche minuto",true);
 
   const aiStart=Date.now();
-  const phases=["Analisi della struttura ritmica…","Isolamento della batteria…","Isolamento del basso…","Isolamento della voce…","Isolamento degli strumenti…","Rifinitura delle tracce…","Ancora un momento…"];
+  const phases=["Analisi della struttura ritmica…","Separazione delle tracce…","Elaborazione audio…","Rifinitura delle tracce…","Ancora un momento…"];
   let phaseIdx=0;
   const updateAiProgress=()=>{
     const el=Math.floor((Date.now()-aiStart)/1000),m=Math.floor(el/60),sec=el%60;
     const elapsed=m>0?m+"m "+String(sec).padStart(2,"0")+"s":sec+"s";
     $("s-sub").textContent=phases[phaseIdx%phases.length]+" — "+elapsed+" trascorsi";
     const estimate=Math.min(90,Math.round(5+85*(1-Math.exp(-el/210))));
-    $("progress-meta").textContent="Stima indicativa: "+estimate+"% · "+elapsed+" trascorsi";
+    $("progress-meta").textContent=estimate+"% stimati · "+elapsed+" trascorsi · avanzamento non misurato dal server";
     const p=$("prog");p.classList.remove("slide");p.style.width=estimate+"%";
     phaseIdx++;
   };
@@ -753,7 +765,7 @@ function buildMixer(bufMap){
   totalDur=Math.max(...stems.filter(s=>s.buffer).map(s=>s.buffer.duration),0);
   powered=true;
   $("mixer-card").classList.add("powered");
-  $("track-name").textContent="🎵 "+trackName;
+  $("track-name").textContent=trackName;
   $("tdur").textContent="/ "+fmt(totalDur);
   setUploadState("idle"); // torna alla strip compatta
   powerOnChannels();      // accende i canali senza ricostruirli
@@ -781,42 +793,37 @@ function makeWave(buf){
 }
 
 function drawWave(){
-  const canvas=$("waveform-canvas"),c=canvas.getContext("2d");
-  const rect=canvas.getBoundingClientRect();
-  const dpr=window.devicePixelRatio||1;
-  if(canvas.width!==Math.round(rect.width*dpr)){
-    canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);c.scale(dpr,dpr);
-  }
-  const W=rect.width,H=rect.height;
-  c.clearRect(0,0,W,H);
-  if(!powered){
-    // "Spento": singola linea orizzontale piatta
-    c.fillStyle="rgba(255,255,255,0.05)";
-    c.fillRect(0,H/2-1,W,2);
-    return;
-  }
-  const primary=stems.find(s=>s.waveform.length);if(!primary)return;
-  const wv=primary.waveform,prog=totalDur>0?curTime/totalDur:0;
-  const bW=1.5,gap=0.8,tot=Math.floor(W/(bW+gap)),progX=prog*W;
-  const grad=c.createLinearGradient(0,0,Math.max(1,progX),0);
-  grad.addColorStop(0,"rgba(58,157,122,0.9)");grad.addColorStop(1,"rgba(93,218,157,1)");
-  for(let i=0;i<tot;i++){
-    const idx=Math.floor(i/tot*wv.length),v=wv[idx]||0;
-    const bH=Math.max(1.5,v*H*0.92),x=i*(bW+gap),y=(H-bH)/2;
-    c.fillStyle=x<progX?grad:"rgba(255,255,255,0.09)";
-    c.beginPath();if(c.roundRect)c.roundRect(x,y,bW,bH,0.8);else c.rect(x,y,bW,bH);c.fill();
-  }
-  if(prog>0&&prog<1){
-    c.strokeStyle="rgba(93,218,157,0.5)";c.lineWidth=1;
-    c.beginPath();c.moveTo(progX,4);c.lineTo(progX,H-4);c.stroke();
-  }
+  const prog=totalDur>0?Math.max(0,Math.min(1,curTime/totalDur)):0;
+  const colors={drums:"#5f8dff",bass:"#f1b54f",vocals:"#5dda9d",other:"#ff865c"};
+  document.querySelectorAll(".stem-wave").forEach(canvas=>{
+    const id=canvas.dataset.stem,stem=stems.find(x=>x.id===id),color=colors[id]||"#35e0c1";
+    const rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+    if(!rect.width||!rect.height)return;
+    const w=Math.round(rect.width*dpr),h=Math.round(rect.height*dpr);
+    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+    const c=canvas.getContext("2d");c.setTransform(dpr,0,0,dpr,0,0);
+    const W=rect.width,H=rect.height;c.clearRect(0,0,W,H);
+    c.fillStyle="rgba(255,255,255,.035)";c.fillRect(0,H/2-.5,W,1);
+    if(!powered||!stem?.waveform?.length)continue;
+    const wave=stem.waveform,bw=1.35,gap=.85,total=Math.floor(W/(bw+gap)),playX=prog*W;
+    for(let i=0;i<total;i++){
+      const v=wave[Math.floor(i/total*wave.length)]||0;
+      const bh=Math.max(1,v*H*.88),x=i*(bw+gap),y=(H-bh)/2;
+      c.fillStyle=x<playX?color:color+"66";
+      c.beginPath();if(c.roundRect)c.roundRect(x,y,bw,bh,.7);else c.rect(x,y,bw,bh);c.fill();
+    }
+    c.fillStyle=color;c.globalAlpha=.95;c.fillRect(playX,2,1.2,H-4);c.globalAlpha=1;
+  });
 }
-$("waveform-canvas").onclick=e=>{
-  if(!powered)return;
-  const r=$("waveform-canvas").getBoundingClientRect();
-  pauseOff=(e.clientX-r.left)/r.width*totalDur;curTime=pauseOff;
-  $("tnow").textContent=fmt(curTime);drawWave();if(isPlaying){stopAll();startPlay();}
-};
+document.querySelectorAll(".stem-wave").forEach(canvas=>{
+  canvas.addEventListener("click",e=>{
+    if(!powered||!totalDur)return;
+    const r=canvas.getBoundingClientRect();
+    pauseOff=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*totalDur;
+    curTime=pauseOff;$("tnow").textContent=fmt(curTime);drawWave();
+    if(isPlaying){stopAll();startPlay();}
+  });
+});
 
 // ── Playback ──────────────────────────────────────────────────────────────────
 function stopAll(){
