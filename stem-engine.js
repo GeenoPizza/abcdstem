@@ -148,14 +148,14 @@ async function downloadModel(onProgress) {
 async function getSession(onProgress) {
   if (sessionPromise) return sessionPromise;
   sessionPromise = (async () => {
-    // Prefer WebGL for older mobile GPUs; WASM handles unsupported operators and devices without WebGL.
+    // Use the documented WASM execution path: the FP16-weights model is supported there.
     ort.env.wasm.numThreads = 1;
 
     console.info("ONNX Runtime version:", ort.env.versions?.web);
     console.info("Cross-origin isolated:", window.crossOriginIsolated);
     console.info("WASM threads:", ort.env.wasm.numThreads);
     console.info("WebGPU available:", !!navigator.gpu);
-    console.info("WebGL2 available:", !!document.createElement("canvas").getContext("webgl2"));
+    console.info("Execution provider: WASM");
 
 
     let model = await readCachedModel();
@@ -171,7 +171,7 @@ async function getSession(onProgress) {
     onProgress?.({ stage: "initializing" });
     try {
       const session = await ort.InferenceSession.create(model, {
-        executionProviders: ["webgl", "wasm"],
+        executionProviders: ["wasm"],
         graphOptimizationLevel: "basic",
         extra: {
           "optimization.disable_specified_optimizers": "ConstantFolding"
