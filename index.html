@@ -572,11 +572,35 @@ async function go(file){
   }
 }
 
+// ── Hugging Face cold-start handling ─────────────────────────────────────────
+async function waitForServer(spaceUrl){
+  const started=Date.now(),timeoutMs=150000;
+  let attempt=0;
+  while(Date.now()-started<timeoutMs){
+    attempt++;
+    setSt("Avvio del motore AI…",attempt===1
+      ?"Il server potrebbe essere in pausa. Lo sto riattivando automaticamente."
+      :"Attendo che il server sia pronto…",true);
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),10000);
+    try{
+      const response=await fetch(spaceUrl+"/",{method:"GET",cache:"no-store",signal:controller.signal});
+      if(response.ok)return;
+    }catch(_){}
+    finally{clearTimeout(timeout);}
+    await new Promise(resolve=>setTimeout(resolve,Math.min(5000,1500+attempt*500)));
+  }
+  throw new Error("Il server di analisi non si è avviato entro 2 minuti e mezzo. Riprova tra poco.");
+}
+
 // ── Separation ────────────────────────────────────────────────────────────────
 async function separateStems(file){
   const ctx=getCtx();
   const spaceUrl=`https://${spaceId.replace("/","-")}.hf.space`;
 
+  pill("p-connect","on");pill("p-upload","");
+  setSt("Verifica del server…","",true);
+  await waitForServer(spaceUrl);
   pill("p-connect","done");pill("p-upload","on");
   setSt("Invio brano al server…","Caricamento in corso",true);
 
