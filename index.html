@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>ABCD Method: Stem — Batterista Online</title>
+<title>inStem | Batterista Online</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js"></script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0d0e'/%3E%3Ctext x='2' y='22' font-family='Georgia,serif' font-size='19' font-weight='700'%3E%3Ctspan fill='%2388a7d0'%3EA%3C/tspan%3E%3Ctspan fill='%23c2b68a'%3EB%3C/tspan%3E%3Ctspan fill='%23d9a88a'%3EC%3C/tspan%3E%3Ctspan fill='%238ab7aa'%3ED%3C/tspan%3E%3C/text%3E%3C/svg%3E"/>
 <link rel="manifest" href="data:application/json,%7B%22name%22%3A%22ABCD%20Method%3A%20Stem%22%2C%22short_name%22%3A%22ABCD%20Stem%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230b0d0e%22%2C%22theme_color%22%3A%22%235dda9d%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520192%2520192%27%253E%253Crect%2520width%3D%27192%27%2520height%3D%27192%27%2520rx%3D%2740%27%2520fill%3D%27%25230b0d0e%27%2F%253E%253Ctext%2520x%3D%2710%27%2520y%3D%27130%27%2520font-family%3D%27Georgia%2Cserif%27%2520font-size%3D%27110%27%2520font-weight%3D%27700%27%253E%253Ctspan%2520fill%3D%27%252388a7d0%27%253EA%253C%2Ftspan%253E%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D"/>
-<meta name="theme-color" content="#5dda9d"/>
+<meta name="theme-color" content="#35e0c1"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-<meta name="apple-mobile-web-app-title" content="ABCD Stem"/>
+<meta name="apple-mobile-web-app-title" content="inStem"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -335,87 +335,90 @@ footer p{font-size:13px;text-transform:uppercase;letter-spacing:.2em;color:var(-
 .flinks a:hover{color:var(--accent)}
 .ver{font-size:10px;color:#2a2a2a;margin-bottom:16px}
 
-/* ── Batterista Online Tools / inLoop visual system ── */
-:root{
-  --bg:#101216;--surface:rgba(255,255,255,.045);--border:rgba(255,255,255,.105);
-  --accent:#35e0c1;--accent2:#159c83;--accent3:#146b82;
-  --text:#f5f7fb;--neutral-400:#aeb8c7;--neutral-500:#8995a5;--neutral-600:#647083;
-}
-body{
-  background:radial-gradient(ellipse at 50% -18%,rgba(73,168,255,.16),transparent 54%),#101216;
-  color:var(--text);padding:28px 20px 64px;
-}
-.app{max-width:1120px;gap:18px}
-.header{padding:8px 2px 20px;border-bottom-color:rgba(255,255,255,.1)}
-.logo h1{font-size:clamp(1.7rem,4vw,2.25rem);letter-spacing:-.045em}
-.logo h1 .method{color:#aeb8c7;font-weight:500}
-.logo h1 .stem{color:var(--accent);font-weight:750}
-.logo-sub{font-size:13px;color:#9aa5b5;font-weight:400}
-.header-right a{color:#a9c8ec}
-#upload-strip,#mixer-card,#ch-card{
-  border:1px solid rgba(255,255,255,.105);
-  border-radius:21px;
-  background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.025));
-  box-shadow:0 18px 54px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035);
-  backdrop-filter:blur(16px);
-}
+/* ── inStem visual refresh: inLoop family ── */
+:root{--bg:#101216;--surface:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.028));--border:rgba(255,255,255,.105);--accent:#35e0c1;--accent2:#49a8ff;--accent3:#a78bfa;--text:#f5f7fb;--neutral-400:#aeb8c7;--neutral-500:#8995a5;--neutral-600:#667181}
+body{background:radial-gradient(ellipse at 50% -18%,rgba(73,168,255,.18),transparent 54%),#101216;padding:28px 16px 42px;color:var(--text)}
+.app{max-width:920px;gap:16px}
+.header{justify-content:center;padding:12px 0 20px;border-bottom:1px solid rgba(255,255,255,.09)}
+.logo{text-align:center}
+.logo h1{color:#f7f9fc;font-size:clamp(38px,7vw,48px);font-weight:400;letter-spacing:-.065em}
+.logo h1 .brand-in{font-weight:400;color:#f7f9fc}
+.logo h1 .brand-stem{font-weight:800;background:linear-gradient(100deg,#35e0c1 5%,#49a8ff 48%,#a78bfa 82%,#ff9a76);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo-sub{font-size:13px;color:#8995a5;margin-top:8px;font-weight:500;letter-spacing:.015em}
+.header-right{display:none}
+#session-banner,#upload-strip,#mixer-card,#ch-card{border:1px solid rgba(255,255,255,.105);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.028));box-shadow:0 20px 60px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035);backdrop-filter:blur(16px)}
+#session-banner{padding:16px 20px}
 #upload-strip{overflow:hidden}
-#state-idle{min-height:145px;padding:24px 26px}
-.idle-icon{width:50px;height:50px;display:grid;place-items:center;border:1px solid rgba(53,224,193,.3);border-radius:16px;background:rgba(53,224,193,.1);font-size:24px}
-.idle-title{font-size:17px;font-weight:700;letter-spacing:-.02em}
+#state-idle{padding:25px 24px;gap:18px;min-height:112px}
+.idle-icon{width:52px;height:52px;display:grid;place-items:center;border:1px solid rgba(53,224,193,.34);border-radius:16px;color:#35e0c1;background:rgba(53,224,193,.12);font-size:24px}
+.idle-title{font-size:16px;font-weight:700;color:#f5f7fb}
 .idle-sub{font-size:13px;color:#9aa5b5}
-.idle-arrow{color:var(--accent);font-size:20px}
-.idle-warn{padding:11px 26px;background:rgba(53,224,193,.035);border-top-color:rgba(53,224,193,.1);color:#9aa5b5;font-size:12px}
-#state-processing,#state-error{padding:22px 26px}
-.s-title{font-size:15px}
-.s-sub{font-size:13px;color:#aab6c6}
+.idle-arrow{font-size:22px;color:#35e0c1}
+.idle-warn{padding:11px 22px;background:rgba(244,198,106,.055);border-top:1px solid rgba(244,198,106,.12);color:#aeb8c7;font-size:12px}
+#state-processing,#state-error{padding:20px 22px}
+.s-title{font-size:15px}.s-sub{font-size:13px}
+.spinner{border-color:rgba(53,224,193,.15);border-top-color:#35e0c1}
 .prog-track{height:4px;background:rgba(255,255,255,.08)}
 .prog-fill{background:linear-gradient(90deg,#35e0c1,#49a8ff,#a78bfa)}
-.pill{font-size:11px;padding:5px 10px}
-#mixer-card{padding:20px}
-#waveform-wrap{border-radius:16px;background:linear-gradient(180deg,rgba(4,7,12,.92),rgba(13,17,24,.96));border-color:rgba(255,255,255,.1)}
-#waveform-canvas{height:90px}
-#transport{gap:14px}
-.time-display{font-size:1.75rem;color:#9cf0dc}
-#mixer-card.powered .time-display{color:#9cf0dc}
-.time-dur{color:#8995a5}
-#mixer-card.powered .time-dur{color:#8995a5}
-#track-name{color:#aeb8c7}
-.tbn{height:42px;border-radius:11px;border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.045);color:#aeb8c7}
-#mixer-card.powered .tbn{border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.045);color:#aeb8c7}
-#mixer-card.powered .tbn:hover{background:rgba(255,255,255,.09);color:#fff}
-#mixer-card.powered #btn-play{background:linear-gradient(135deg,#159c83,#146b82);border-color:rgba(53,224,193,.5);box-shadow:0 8px 24px rgba(32,160,150,.2)}
-#mixer-card.powered #btn-play:hover{background:linear-gradient(135deg,#1aaf94,#187d96)}
-#mixer-card.powered #btn-new{border-color:rgba(53,224,193,.35);background:rgba(53,224,193,.1);color:#9cf0dc}
+.pill{font-size:10px;border-radius:8px;padding:5px 9px}
+.pill.on{border-color:rgba(53,224,193,.4);color:#8cf3df;background:rgba(53,224,193,.1)}
+#mixer-card{padding:20px;border-radius:22px;gap:16px}
+#mixer-card.powered{box-shadow:0 20px 60px rgba(0,0,0,.22),0 0 36px rgba(53,224,193,.045)}
+#waveform-wrap{border:1px solid rgba(255,255,255,.1);border-radius:17px;background:linear-gradient(180deg,rgba(4,7,12,.92),rgba(13,17,24,.96))}
+#waveform-canvas{height:118px}
+.time-display{font-size:1.75rem}
+#mixer-card.powered .time-display{color:#8cf3df}
+#mixer-card.powered .tbn{border-color:rgba(255,255,255,.13);background:rgba(255,255,255,.045);color:#aeb8c7}
+#mixer-card.powered #btn-play{background:linear-gradient(135deg,#159c83,#146b82);border-color:rgba(53,224,193,.5);color:white;box-shadow:0 8px 24px rgba(32,160,150,.2)}
+#mixer-card.powered #btn-new{border-color:rgba(73,168,255,.4);background:rgba(73,168,255,.1);color:#9ed5ff}
 #ch-card{padding:20px}
-.ch-scroll-outer{margin:-20px;padding:20px}
-.ch{border-radius:15px;background:rgba(4,8,14,.34);border-color:rgba(255,255,255,.1);padding:12px 8px 14px}
-.ch-master{border-radius:15px;background:rgba(4,8,14,.42);border-color:rgba(255,255,255,.14);padding:12px 8px 14px}
-.ch-display{border-radius:10px}
-.fader-track{background:rgba(255,255,255,.09)}
-.fader-thumb{border-radius:7px}
-.btn-sm,.btn-dl-stem{border-radius:7px}
-.btn-sm{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.1);color:#aeb8c7}
-.btn-dl-stem{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.1);color:#aeb8c7}
-.pan-knob-track{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
-#export-toast{border-radius:13px;backdrop-filter:blur(16px)}
-footer{border-top-color:rgba(255,255,255,.1);padding-top:18px}
-footer p{font-size:11px;letter-spacing:.13em;color:#778292}
-.flinks a{color:#9aa8bb}
-.ver{color:#566174}
-@media(max-width:680px){
-  body{padding:18px 12px 44px}
-  .app{gap:13px}
-  .header{align-items:flex-start}
-  #state-idle{padding:18px 16px;gap:12px}
-  .idle-title{font-size:15px}
-  .idle-warn{padding:10px 16px}
-  #mixer-card,#ch-card{padding:14px}
-  .ch-scroll-outer{margin:-14px;padding:14px}
-  #transport{align-items:flex-start}
-  #transport-left{width:100%;flex-basis:100%}
-  #transport-right{width:100%}
+.ch-scroll-outer{margin:-12px;padding:12px}
+.ch{border-radius:17px;background:rgba(4,8,14,.34);border-color:rgba(255,255,255,.09);padding:12px 8px 13px}
+.ch-master{border-radius:17px;background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.13);padding:12px 8px 13px}
+.ch-display{border-radius:10px}.fader-track{background:rgba(255,255,255,.08)}
+.btn-sm,.btn-dl-stem{border-radius:8px}.btn-dl-stem{height:27px;font-size:10px}
+#export-toast{border-radius:13px;background:#171c23;border-color:rgba(53,224,193,.3);color:#8cf3df}
+footer{border-color:rgba(255,255,255,.09);padding-top:18px}
+footer p{font-size:11px;letter-spacing:.12em;color:#778292;text-transform:none}
+.flinks{font-size:12px}.flinks a:hover{color:#9cf0dc}
+@media(max-width:600px){
+body{padding:18px 10px 30px}.app{gap:12px}.header{padding:8px 0 16px}
+#state-idle{padding:19px 15px;gap:12px}.idle-icon{width:44px;height:44px;font-size:21px}
+.idle-title{font-size:14px}.idle-sub{font-size:11px}.idle-warn{padding:10px 14px;font-size:11px}
+#mixer-card{padding:13px;border-radius:18px}#ch-card{padding:13px;border-radius:18px}
+.ch-scroll-outer{margin:-8px;padding:8px}#waveform-canvas{height:94px}
+.time-display{font-size:1.45rem;min-width:76px}#transport{gap:8px}
+.tbn{height:38px;padding:0 11px;font-size:12px}.tbn.icon-btn{width:38px}
 }
+
+.stem-wave-row[data-stem="drums"]{--wave-color:#5f8dff}
+.stem-wave-row[data-stem="bass"]{--wave-color:#f1b54f}
+.stem-wave-row[data-stem="vocals"]{--wave-color:#5dda9d}
+.stem-wave-row[data-stem="other"]{--wave-color:#ff865c}
+/* Four-track DAW-style waveform overview */
+.stem-waveforms{display:flex;flex-direction:column;gap:0;padding:7px 12px}
+.stem-wave-row{height:39px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.055);min-width:0}
+.stem-wave-row:last-child{border-bottom:0}
+.stem-wave-row{transition:opacity .2s ease}
+.stem-wave-row.dimmed{opacity:.34}
+.stem-wave-label{width:55px;flex:0 0 55px;font:700 9px 'DM Mono',monospace;letter-spacing:.11em;color:var(--wave-color);opacity:.9}
+.stem-wave{display:block;flex:1;min-width:0;height:30px;cursor:pointer}
+.progress-meta{font-size:11px;color:#8995a5;text-align:right;font-variant-numeric:tabular-nums;margin-top:-3px}
+@media(max-width:600px){.stem-waveforms{padding:6px 9px}.stem-wave-row{height:34px;gap:8px}.stem-wave-label{width:48px;flex-basis:48px;font-size:8px}.stem-wave{height:26px}}
+
+/* inLoop brand lockup + clean processing status */
+.header{justify-content:center}
+.logo{display:flex;justify-content:center;width:100%;text-align:center}
+.brand-lockup{display:inline-flex;align-items:center;justify-content:center;gap:13px;color:#f7f9fc;text-decoration:none}
+.brand-lockup img{width:49px;height:49px;object-fit:contain}
+.brand-lockup h1{display:inline-flex;align-items:baseline;font-size:clamp(32px,6vw,43px);letter-spacing:-.065em;line-height:1}
+.brand-lockup .brand-in{font-weight:400}.brand-lockup .brand-stem{font-weight:800}
+.logo-sub{display:none}
+.progress-meta{font-size:11px;color:#8995a5;text-align:right;font-variant-numeric:tabular-nums;margin-top:-3px}
+.steps{gap:7px}.pill{font-size:10px;letter-spacing:.015em}
+.studio-footer{border-top:1px solid rgba(255,255,255,.09);padding:22px 0 16px;text-align:center;margin-top:4px;font-size:12px;letter-spacing:0;color:#778292;text-transform:none}
+.studio-footer a{color:#aeb8c7;text-decoration:none;transition:color .2s}.studio-footer a:hover{color:#35e0c1}
+@media(max-width:600px){.brand-lockup{gap:10px}.brand-lockup img{width:40px;height:40px}.brand-lockup h1{font-size:36px}.progress-meta{font-size:10px}}
 
 </style>
 </head>
@@ -425,18 +428,17 @@ footer p{font-size:11px;letter-spacing:.13em;color:#778292}
   <!-- Header -->
   <div class="header">
     <div class="logo">
-      <h1><span class="la">A</span><span class="lb">B</span><span class="lc">C</span><span class="ld">D</span><span class="method">method:<span class="stem">stem</span></span></h1>
-      <div class="logo-sub">Separazione audio AI · Batterista Online Tools</div>
-    </div>
-    <div class="header-right">
-      <span style="color:var(--neutral-600)">Prodotto da</span> <a href="https://batterista.online" target="_blank">batterista.online</a>
+      <a class="brand-lockup" href="https://www.batterista.online" target="_blank" rel="noreferrer" aria-label="Batterista Online">
+        <img src="https://d1yei2z3i6k35z.cloudfront.net/11429636/698daa5c1a7f6_BO_logo_2022_transp.png" alt="Batterista Online"/>
+        <h1><span class="brand-in">in</span><span class="brand-stem">Stem</span></h1>
+      </a>
     </div>
   </div>
 
   <!-- Session banner -->
   <div id="session-banner">
     <div>
-      <div style="font-size:14px;font-weight:600;color:var(--text)">🎛 Sessione attiva</div>
+      <div style="font-size:14px;font-weight:600;color:var(--text)">Sessione attiva</div>
       <div id="session-track-name" style="font-size:12px;color:var(--neutral-500);margin-top:2px"></div>
     </div>
     <div style="display:flex;gap:8px">
@@ -449,14 +451,23 @@ footer p{font-size:11px;letter-spacing:.13em;color:#778292}
   <div id="upload-strip">
     <div id="state-idle">
       <input type="file" id="file-input" accept=".mp3,.wav,.flac,.ogg,.m4a,audio/*"/>
-      <div class="idle-icon">🎵</div>
+      <div class="idle-icon" aria-hidden="true">↑</div>
       <div class="idle-text">
         <div class="idle-title">Trascina il brano qui per separarlo in tracce</div>
         <div class="idle-sub">Clicca per selezionare · MP3, WAV, FLAC, OGG, M4A</div>
       </div>
       <div class="idle-arrow">→</div>
     </div>
-    <div class="idle-warn">⏱ Il primo avvio può richiedere un po’ di attesa. Poi il motore AI separa il brano in quattro tracce: batteria, basso, altri strumenti e voce.</div>
+    <div class="idle-warn">L'analisi richiede alcuni minuti. Puoi lasciare questa scheda aperta mentre lavoro.</div>
+
+    <div id="state-loaded" style="display:none;align-items:center;gap:12px;padding:12px 18px">
+      <div style="width:34px;height:34px;flex:0 0 34px;border-radius:10px;display:grid;place-items:center;background:rgba(53,224,193,.12);color:#35e0c1;font-size:17px">✓</div>
+      <div style="min-width:0;flex:1">
+        <div style="font-size:13px;font-weight:700;color:#f5f7fb">Brano caricato</div>
+        <div id="loaded-file" style="font-size:12px;color:#9aa5b5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div>
+      </div>
+      <button id="btn-loaded-new" type="button" style="border:1px solid rgba(53,224,193,.25);background:rgba(53,224,193,.08);color:#8cf3df;border-radius:9px;padding:8px 11px;font:600 11px 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap">Nuovo brano</button>
+    </div>
 
     <div id="state-processing">
       <div class="proc-row">
@@ -468,16 +479,17 @@ footer p{font-size:11px;letter-spacing:.13em;color:#778292}
         <div id="s-file" style="font-size:11px;color:var(--neutral-600);margin-left:auto;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div>
       </div>
       <div class="prog-track"><div class="prog-fill slide" id="prog"></div></div>
+      <div class="progress-meta" id="progress-meta">Percentuale stimata, non misurazione reale</div>
       <div class="steps">
-        <div class="pill" id="p-connect">🔗 Avvio</div>
-        <div class="pill" id="p-upload">📤 Invio brano</div>
-        <div class="pill" id="p-ai">🎵 Analisi</div>
-        <div class="pill" id="p-dec">✨ Preparazione</div>
+        <div class="pill" id="p-connect">Connessione</div>
+        <div class="pill" id="p-upload">Caricamento</div>
+        <div class="pill" id="p-ai">Separazione</div>
+        <div class="pill" id="p-dec">Preparazione</div>
       </div>
     </div>
 
     <div id="state-error">
-      <div class="err-title">⚠️ Errore</div>
+      <div class="err-title">Errore</div>
       <div class="err-msg" id="err-msg"></div>
       <button class="btn-retry" id="btn-retry">↩ Riprova</button>
     </div>
@@ -485,8 +497,11 @@ footer p{font-size:11px;letter-spacing:.13em;color:#778292}
 
   <!-- MIXER — sempre visibile, si accende con .powered -->
   <div id="mixer-card">
-    <div id="waveform-wrap">
-      <canvas id="waveform-canvas" width="920" height="78"></canvas>
+    <div id="waveform-wrap" class="stem-waveforms">
+      <div class="stem-wave-row" data-stem="drums"><span class="stem-wave-label">DRUMS</span><canvas class="stem-wave" data-stem="drums"></canvas></div>
+      <div class="stem-wave-row" data-stem="bass"><span class="stem-wave-label">BASS</span><canvas class="stem-wave" data-stem="bass"></canvas></div>
+      <div class="stem-wave-row" data-stem="other"><span class="stem-wave-label">OTHER</span><canvas class="stem-wave" data-stem="other"></canvas></div>
+      <div class="stem-wave-row" data-stem="vocals"><span class="stem-wave-label">VOCALS</span><canvas class="stem-wave" data-stem="vocals"></canvas></div>
     </div>
 
     <div id="transport">
@@ -521,15 +536,7 @@ footer p{font-size:11px;letter-spacing:.13em;color:#778292}
     <span id="export-toast-msg">Preparazione file…</span>
   </div>
 
-  <footer>
-    <p>Copyright © Batterista Online — Tutti i diritti riservati</p>
-    <div class="flinks">
-      <a href="https://batterista.online" target="_blank">www.batterista.online</a>
-      <span style="color:var(--neutral-600)">•</span>
-      <a id="footer-email" href="#"></a>
-    </div>
-    <div class="ver">ABCD Method: Stem v1.2</div>
-  </footer>
+  <footer class="studio-footer">inStem - uno strumento gratuito prodotto da <a href="https://www.batterista.online" target="_blank" rel="noreferrer">Batterista Online</a></footer>
 </div>
 
 <script>
@@ -561,14 +568,16 @@ const effGain=s=>{if(effMuted(s)||masterMuted)return 0;const sv=Math.pow(s.volum
 function getCtx(){if(!audioCtx){audioCtx=new(window.AudioContext||window.webkitAudioContext)();masterGain=audioCtx.createGain();masterGain.connect(audioCtx.destination);}return audioCtx;}
 
 // ── Upload strip state ────────────────────────────────────────────────────────
-function setUploadState(s){ // 'idle' | 'processing' | 'error'
+function setUploadState(s){ // 'idle' | 'processing' | 'loaded' | 'error'
   const idle=$("state-idle"), proc=$("state-processing"), err=$("state-error");
-  const warn=document.querySelector(".idle-warn");
-  idle.style.display        = s==='idle'       ? 'flex'  : 'none';
-  if(warn) warn.style.display= s==='idle'       ? 'block' : 'none';
+  const loaded=$("state-loaded"), warn=document.querySelector(".idle-warn");
+  idle.style.display = s==='idle' ? 'flex' : 'none';
+  if(warn) warn.style.display = s==='idle' ? 'block' : 'none';
+  if(loaded) loaded.style.display = s==='loaded' ? 'flex' : 'none';
   proc.classList.toggle("visible", s==='processing');
-  err.classList.toggle("visible",  s==='error');
+  err.classList.toggle("visible", s==='error');
   $("upload-strip").classList.toggle("processing", s==='processing');
+  $("upload-strip").classList.toggle("loaded", s==='loaded');
 }
 
 // ── Init ──────────────────────────────────────────────────────────────────────
@@ -603,6 +612,7 @@ function initUI(){
     clearSession();
     $("session-banner").classList.remove("visible");
   };
+  $("btn-loaded-new").onclick=()=>$("btn-new").click();
 
   // Costruisce i canali "spenti" subito
   buildChannels();
@@ -655,23 +665,25 @@ async function go(file){
   }
 }
 
-// ── Server readiness: il servizio gratuito può essere in pausa ────────────────
+// ── Hugging Face cold-start handling ─────────────────────────────────────────
 async function waitForServer(spaceUrl){
   const started=Date.now(),timeoutMs=150000;
   let attempt=0;
   while(Date.now()-started<timeoutMs){
     attempt++;
-    setSt("Avvio del motore AI…",attempt===1?"Il servizio potrebbe essere in pausa. Lo sto riattivando automaticamente.":"Attendo che il server sia pronto…",true);
+    setSt("Avvio del motore AI…",attempt===1
+      ?"Il server potrebbe essere in pausa. Lo sto riattivando automaticamente."
+      :"Attendo che il server sia pronto…",true);
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),10000);
     try{
-      const controller=new AbortController();
-      const timeout=setTimeout(()=>controller.abort(),10000);
       const response=await fetch(spaceUrl+"/",{method:"GET",cache:"no-store",signal:controller.signal});
-      clearTimeout(timeout);
       if(response.ok)return;
     }catch(_){}
+    finally{clearTimeout(timeout);}
     await new Promise(resolve=>setTimeout(resolve,Math.min(5000,1500+attempt*500)));
   }
-  throw new Error("Il server di analisi non si è avviato entro 2 minuti e mezzo. Il servizio gratuito potrebbe essere temporaneamente indisponibile. Riprova tra poco.");
+  throw new Error("Il server di analisi non si è avviato entro 2 minuti e mezzo. Riprova tra poco.");
 }
 
 // ── Separation ────────────────────────────────────────────────────────────────
@@ -697,10 +709,19 @@ async function separateStems(file){
   setSt("Analisi del brano in corso…","Il server sta elaborando le tracce — ci vuole qualche minuto",true);
 
   const aiStart=Date.now();
-  const timerInterval=setInterval(()=>{
-    const el=Math.floor((Date.now()-aiStart)/1000),m=Math.floor(el/60),s=el%60;
-    $("s-sub").textContent=`Elaborazione AI in corso · ${m>0?m+"m "+s+"s":s+"s"} trascorsi`;
-  },1000);
+  const phases=["Analisi della struttura ritmica…","Separazione delle tracce…","Elaborazione audio…","Rifinitura delle tracce…","Ancora un momento…"];
+  let phaseIdx=0;
+  const updateAiProgress=()=>{
+    const el=Math.floor((Date.now()-aiStart)/1000),m=Math.floor(el/60),sec=el%60;
+    const elapsed=m>0?m+"m "+String(sec).padStart(2,"0")+"s":sec+"s";
+    $("s-sub").textContent=phases[phaseIdx%phases.length]+" — "+elapsed+" trascorsi";
+    const estimate=Math.min(90,Math.round(5+85*(1-Math.exp(-el/210))));
+    $("progress-meta").textContent=estimate+"% stimati · "+elapsed+" trascorsi · avanzamento non misurato dal server";
+    const p=$("prog");p.classList.remove("slide");p.style.width=estimate+"%";
+    phaseIdx++;
+  };
+  updateAiProgress();
+  const timerInterval=setInterval(updateAiProgress,1000);
 
   let predictData;
   try{
@@ -714,7 +735,8 @@ async function separateStems(file){
   }catch(e){clearInterval(timerInterval);throw new Error(`Errore durante l'analisi del brano.\n\nDettaglio tecnico: ${e.message}`);}
 
   pill("p-ai","done");pill("p-dec","on");
-  setSt("Preparazione delle tracce…","Ottimizzazione audio in corso",false,82);
+  setSt("Preparazione delle tracce…","Ottimizzazione audio in corso",false,92);
+  $("progress-meta").textContent="Separazione completata · preparo i file audio";
 
   const outputs=predictData?.data;
   if(!outputs?.length)throw new Error("Il server non ha restituito audio. Riprova con un file diverso.");
@@ -724,7 +746,8 @@ async function separateStems(file){
   // Decodifica SEQUENZIALE — evita picchi di RAM che crashano il browser
   for(let i=0;i<outputs.length;i++){
     const out=outputs[i],stemId=stemOrder[i]||`stem_${i}`;
-    setSt(`Preparazione traccia ${i+1} di ${outputs.length}…`,"",false,82+i*4);
+    setSt(`Preparazione traccia ${i+1} di ${outputs.length}…`,"",false,92+i*2);
+    $("progress-meta").textContent=`Preparazione file audio: ${i+1} di ${outputs.length}`;
     // Piccola pausa tra decodifiche per non bloccare il thread UI
     if(i>0) await new Promise(r=>setTimeout(r,80));
     let url=null;
@@ -760,9 +783,10 @@ function buildMixer(bufMap){
   totalDur=Math.max(...stems.filter(s=>s.buffer).map(s=>s.buffer.duration),0);
   powered=true;
   $("mixer-card").classList.add("powered");
-  $("track-name").textContent="🎵 "+trackName;
+  $("track-name").textContent=trackName;
   $("tdur").textContent="/ "+fmt(totalDur);
-  setUploadState("idle"); // torna alla strip compatta
+  setUploadState("loaded"); // mostra il brano caricato, non il prompt di upload
+  $("loaded-file").textContent=trackName;
   powerOnChannels();      // accende i canali senza ricostruirli
   drawWave();
   saveSession();
@@ -788,42 +812,38 @@ function makeWave(buf){
 }
 
 function drawWave(){
-  const canvas=$("waveform-canvas"),c=canvas.getContext("2d");
-  const rect=canvas.getBoundingClientRect();
-  const dpr=window.devicePixelRatio||1;
-  if(canvas.width!==Math.round(rect.width*dpr)){
-    canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);c.scale(dpr,dpr);
-  }
-  const W=rect.width,H=rect.height;
-  c.clearRect(0,0,W,H);
-  if(!powered){
-    // "Spento": singola linea orizzontale piatta
-    c.fillStyle="rgba(255,255,255,0.05)";
-    c.fillRect(0,H/2-1,W,2);
-    return;
-  }
-  const primary=stems.find(s=>s.waveform.length);if(!primary)return;
-  const wv=primary.waveform,prog=totalDur>0?curTime/totalDur:0;
-  const bW=1.5,gap=0.8,tot=Math.floor(W/(bW+gap)),progX=prog*W;
-  const grad=c.createLinearGradient(0,0,Math.max(1,progX),0);
-  grad.addColorStop(0,"rgba(58,157,122,0.9)");grad.addColorStop(1,"rgba(93,218,157,1)");
-  for(let i=0;i<tot;i++){
-    const idx=Math.floor(i/tot*wv.length),v=wv[idx]||0;
-    const bH=Math.max(1.5,v*H*0.92),x=i*(bW+gap),y=(H-bH)/2;
-    c.fillStyle=x<progX?grad:"rgba(255,255,255,0.09)";
-    c.beginPath();if(c.roundRect)c.roundRect(x,y,bW,bH,0.8);else c.rect(x,y,bW,bH);c.fill();
-  }
-  if(prog>0&&prog<1){
-    c.strokeStyle="rgba(93,218,157,0.5)";c.lineWidth=1;
-    c.beginPath();c.moveTo(progX,4);c.lineTo(progX,H-4);c.stroke();
-  }
+  const prog=totalDur>0?Math.max(0,Math.min(1,curTime/totalDur)):0;
+  const colors={drums:"#5f8dff",bass:"#f1b54f",vocals:"#5dda9d",other:"#ff865c"};
+  document.querySelectorAll(".stem-wave").forEach(canvas=>{
+    const id=canvas.dataset.stem,stem=stems.find(x=>x.id===id),color=colors[id]||"#35e0c1";
+    const rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+    if(!rect.width||!rect.height)return;
+    const w=Math.round(rect.width*dpr),h=Math.round(rect.height*dpr);
+    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+    const c=canvas.getContext("2d");c.setTransform(dpr,0,0,dpr,0,0);
+    const W=rect.width,H=rect.height;c.clearRect(0,0,W,H);
+    c.fillStyle="rgba(255,255,255,.035)";c.fillRect(0,H/2-.5,W,1);
+    if(!powered||!stem?.waveform?.length)return;
+    const wave=stem.waveform,bw=1.35,gap=.85,total=Math.floor(W/(bw+gap)),playX=prog*W;
+    c.globalAlpha=effMuted(stem)?.2:1;
+    for(let i=0;i<total;i++){
+      const v=wave[Math.floor(i/total*wave.length)]||0;
+      const bh=Math.max(1,v*H*.88),x=i*(bw+gap),y=(H-bh)/2;
+      c.fillStyle=x<playX?color:color+"66";
+      c.beginPath();if(c.roundRect)c.roundRect(x,y,bw,bh,.7);else c.rect(x,y,bw,bh);c.fill();
+    }
+    c.fillStyle=color;c.globalAlpha=effMuted(stem)?.28:.95;c.fillRect(playX,2,1.2,H-4);c.globalAlpha=1;
+  });
 }
-$("waveform-canvas").onclick=e=>{
-  if(!powered)return;
-  const r=$("waveform-canvas").getBoundingClientRect();
-  pauseOff=(e.clientX-r.left)/r.width*totalDur;curTime=pauseOff;
-  $("tnow").textContent=fmt(curTime);drawWave();if(isPlaying){stopAll();startPlay();}
-};
+document.querySelectorAll(".stem-wave").forEach(canvas=>{
+  canvas.addEventListener("click",e=>{
+    if(!powered||!totalDur)return;
+    const r=canvas.getBoundingClientRect();
+    pauseOff=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*totalDur;
+    curTime=pauseOff;$("tnow").textContent=fmt(curTime);drawWave();
+    if(isPlaying){stopAll();startPlay();}
+  });
+});
 
 // ── Playback ──────────────────────────────────────────────────────────────────
 function stopAll(){
@@ -1048,6 +1068,11 @@ function refreshMuteSoloUI(){
   const mmut=$("btn-mmut");
   if(mmut){mmut.style.borderColor=mu?"#f97316":"var(--border)";mmut.style.background=mu?"rgba(249,115,22,0.18)":"var(--surface)";mmut.style.color=mu?"#f97316":"var(--neutral-500)";mmut.textContent=mu?"MUTE":"MASTER";}
   $("solo-ban").style.display=hasSolo()?"flex":"none";
+  document.querySelectorAll(".stem-wave-row").forEach(row=>{
+    const stem=stems.find(x=>x.id===row.dataset.stem);
+    row.classList.toggle("dimmed",!!stem&&effMuted(stem));
+  });
+  drawWave();
 }
 
 // ── Fader ─────────────────────────────────────────────────────────────────────
