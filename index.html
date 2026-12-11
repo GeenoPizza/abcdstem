@@ -426,7 +426,7 @@ footer p{font-size:11px;letter-spacing:.13em;color:#778292}
   <div class="header">
     <div class="logo">
       <h1><span class="la">A</span><span class="lb">B</span><span class="lc">C</span><span class="ld">D</span><span class="method">method:<span class="stem">stem</span></span></h1>
-      <div class="logo-sub">Separazione audio AI · Batterista Online Tools</div>
+      <div class="logo-sub">Separazione audio locale · Batterista Online Tools</div>
     </div>
     <div class="header-right">
       <span style="color:var(--neutral-600)">Prodotto da</span> <a href="https://batterista.online" target="_blank">batterista.online</a>
@@ -528,7 +528,7 @@ footer p{font-size:11px;letter-spacing:.13em;color:#778292}
       <span style="color:var(--neutral-600)">•</span>
       <a id="footer-email" href="#"></a>
     </div>
-    <div class="ver">ABCD Method: Stem v1.2</div>
+    <div class="ver">Batterista Online Stem Mixer · motore ONNX locale</div>
   </footer>
 </div>
 
@@ -636,25 +636,6 @@ async function go(file){
     setUploadState("error");
     $("err-msg").textContent=err.message||String(err);
   }
-}
-
-// ── Server readiness: il servizio gratuito può essere in pausa ────────────────
-async function waitForServer(spaceUrl){
-  const started=Date.now(),timeoutMs=150000;
-  let attempt=0;
-  while(Date.now()-started<timeoutMs){
-    attempt++;
-    setSt("Avvio del motore AI…",attempt===1?"Il servizio potrebbe essere in pausa. Lo sto riattivando automaticamente.":"Attendo che il server sia pronto…",true);
-    try{
-      const controller=new AbortController();
-      const timeout=setTimeout(()=>controller.abort(),10000);
-      const response=await fetch(spaceUrl+"/",{method:"GET",cache:"no-store",signal:controller.signal});
-      clearTimeout(timeout);
-      if(response.ok)return;
-    }catch(_){}
-    await new Promise(resolve=>setTimeout(resolve,Math.min(5000,1500+attempt*500)));
-  }
-  throw new Error("Il server di analisi non si è avviato entro 2 minuti e mezzo. Il servizio gratuito potrebbe essere temporaneamente indisponibile. Riprova tra poco.");
 }
 
 // ── Separation ────────────────────────────────────────────────────────────────
