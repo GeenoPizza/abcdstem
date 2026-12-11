@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>ABCD Method: Stem — Batterista Online</title>
+<title>Stem Mixer — Batterista Online</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js"></script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0d0e'/%3E%3Ctext x='2' y='22' font-family='Georgia,serif' font-size='19' font-weight='700'%3E%3Ctspan fill='%2388a7d0'%3EA%3C/tspan%3E%3Ctspan fill='%23c2b68a'%3EB%3C/tspan%3E%3Ctspan fill='%23d9a88a'%3EC%3C/tspan%3E%3Ctspan fill='%238ab7aa'%3ED%3C/tspan%3E%3C/text%3E%3C/svg%3E"/>
@@ -456,7 +456,7 @@ footer p{font-size:11px;letter-spacing:.13em;color:#778292}
       </div>
       <div class="idle-arrow">→</div>
     </div>
-    <div class="idle-warn">⏱ Il primo avvio può richiedere un po’ di attesa. Poi il motore AI separa il brano in quattro tracce: batteria, basso, altri strumenti e voce.</div>
+    <div class="idle-warn">⏱ Al primo utilizzo scarichiamo il motore AI (circa 166 MB). Poi resta nella cache del browser. La separazione avviene sul tuo dispositivo: il brano non viene caricato su un server. I tempi dipendono dalla potenza del computer.</div>
 
     <div id="state-processing">
       <div class="proc-row">
@@ -469,10 +469,10 @@ footer p{font-size:11px;letter-spacing:.13em;color:#778292}
       </div>
       <div class="prog-track"><div class="prog-fill slide" id="prog"></div></div>
       <div class="steps">
-        <div class="pill" id="p-connect">🔗 Avvio</div>
-        <div class="pill" id="p-upload">📤 Invio brano</div>
-        <div class="pill" id="p-ai">🎵 Analisi</div>
-        <div class="pill" id="p-dec">✨ Preparazione</div>
+        <div class="pill" id="p-connect">⚙ Motore locale</div>
+        <div class="pill" id="p-upload">📥 Modello AI</div>
+        <div class="pill" id="p-ai">🎵 Separazione</div>
+        <div class="pill" id="p-dec">✨ Mixer</div>
       </div>
     </div>
 
@@ -535,7 +535,7 @@ footer p{font-size:11px;letter-spacing:.13em;color:#778292}
 <script>
 'use strict';
 
-const HARDCODED_SPACE_ID = "GeenoPizza/abcdstem";
+// Local ONNX engine: no remote separation server.
 
 const STEM_CFGS = [
   {id:"drums",  label:"Drums",  color:"#5f8dff", glow:"rgba(95,141,255,0.28)",  ledOn:"#5f8dff", ledMid:"#4a73e8", ledPeak:"#ff4466"},
@@ -545,7 +545,7 @@ const STEM_CFGS = [
 ];
 
 // ── State ─────────────────────────────────────────────────────────────────────
-let spaceId = HARDCODED_SPACE_ID || localStorage.getItem("hf_space_id") || "";
+
 let stems = STEM_CFGS.map(c=>({id:c.id,volume:100,pan:0,muted:false,solo:false,buffer:null,waveform:[],vuLevel:0}));
 let masterVol=100, masterMuted=false;
 let isPlaying=false, curTime=0, totalDur=0, trackName="", repeatOn=false;
@@ -573,23 +573,6 @@ function setUploadState(s){ // 'idle' | 'processing' | 'error'
 
 // ── Init ──────────────────────────────────────────────────────────────────────
 function initUI(){
-  if(!spaceId){
-    $("state-idle").innerHTML=`
-      <div style="padding:14px 0;width:100%">
-        <div style="font-size:1rem;font-weight:600;color:var(--text);margin-bottom:8px">⚙️ Configurazione servizio</div>
-        <div style="font-size:13px;color:var(--neutral-400);margin-bottom:14px">Inserisci l'indirizzo del server di analisi (es. <code style="background:rgba(255,255,255,0.07);padding:2px 7px;border-radius:4px;font-family:'DM Mono',monospace;font-size:11px">tuonome/abcdstem</code>)</div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <input id="space-input" style="flex:1;min-width:200px;max-width:340px;background:rgba(0,0,0,0.4);border:1px solid var(--border);border-radius:11px;padding:10px 14px;color:var(--text);font-family:'DM Mono',monospace;font-size:13px;outline:none" placeholder="tuonome/abcdstem"/>
-          <button id="btn-save-space" style="background:linear-gradient(135deg,#3e5c55,#2e4741);border:none;border-radius:11px;padding:10px 22px;color:#fff;font-weight:600;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif">Salva →</button>
-        </div>
-      </div>`;
-    $("btn-save-space").onclick=()=>{
-      const v=$("space-input").value.trim();
-      if(!v.includes("/"))return alert("Formato: tuonome/nome-space");
-      spaceId=v;localStorage.setItem("hf_space_id",spaceId);location.reload();
-    };
-    $("space-input").onkeydown=e=>{if(e.key==="Enter")$("btn-save-space").click()};
-  }
 
   $("btn-resume-session").onclick=async()=>{
     $("session-banner").classList.remove("visible");
@@ -676,76 +659,37 @@ async function waitForServer(spaceUrl){
 
 // ── Separation ────────────────────────────────────────────────────────────────
 async function separateStems(file){
-  const ctx=getCtx();
-  const spaceUrl=`https://${spaceId.replace("/","-")}.hf.space`;
+  const engine = await import("./stem-engine.js");
+  pill("p-connect","on");pill("p-upload","");pill("p-ai","");pill("p-dec","");
+  setSt("Preparazione motore locale…","",true);
 
-  pill("p-connect","on");pill("p-upload","");
-  setSt("Verifica del server…","",true);
-  await waitForServer(spaceUrl);
-  pill("p-connect","done");pill("p-upload","on");
-  setSt("Invio brano al server…","Caricamento in corso",true);
+  const bufs = await engine.separate(file, progress => {
+    if(progress.stage==="download"){
+      pill("p-connect","done");pill("p-upload","on");
+      const pct=progress.percent;
+      setSt("Download del motore AI…",pct==null?"Download in corso":pct+"% completato",false,pct||0);
+    }else if(progress.stage==="cached"){
+      pill("p-connect","done");pill("p-upload","done");
+      setSt("Motore già presente","Caricamento dalla memoria del browser",true);
+    }else if(progress.stage==="initializing"){
+      pill("p-connect","done");pill("p-upload","done");
+      setSt("Inizializzazione motore AI…","",true);
+    }else if(progress.stage==="decode"){
+      pill("p-connect","done");pill("p-upload","done");
+      setSt("Lettura del brano…","Preparazione audio locale",true);
+    }else if(progress.stage==="separation-start"){
+      pill("p-ai","on");
+      setSt("Separazione in corso…","Elaborazione direttamente sul tuo dispositivo",true);
+    }else if(progress.stage==="separation"){
+      pill("p-ai","on");
+      setSt("Separazione in corso…",`Blocco ${progress.current} di ${progress.total}`,false,progress.percent||0);
+    }
+  });
 
-  const formData=new FormData();formData.append("files",file);
-  let uploadedPath;
-  try{
-    const r=await fetch(`${spaceUrl}/upload`,{method:"POST",body:formData});
-    if(!r.ok)throw new Error(`HTTP ${r.status}`);
-    const json=await r.json();uploadedPath=Array.isArray(json)?json[0]:json;
-  }catch(e){throw new Error(`Impossibile raggiungere il server di analisi.\n• Il servizio potrebbe essere temporaneamente in pausa — attendi 1 minuto e riprova\n• Verifica la tua connessione internet\n\nDettaglio tecnico: ${e.message}`);}
-
-  pill("p-upload","done");pill("p-ai","on");
-  setSt("Analisi del brano in corso…","Il server sta elaborando le tracce — ci vuole qualche minuto",true);
-
-  const aiStart=Date.now();
-  const timerInterval=setInterval(()=>{
-    const el=Math.floor((Date.now()-aiStart)/1000),m=Math.floor(el/60),s=el%60;
-    $("s-sub").textContent=`Elaborazione AI in corso · ${m>0?m+"m "+s+"s":s+"s"} trascorsi`;
-  },1000);
-
-  let predictData;
-  try{
-    const r=await fetch(`${spaceUrl}/run/predict`,{
-      method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({fn_index:0,data:[{name:uploadedPath,data:null,is_file:true}],session_hash:Math.random().toString(36).slice(2)})
-    });
-    clearInterval(timerInterval);
-    if(!r.ok)throw new Error(`HTTP ${r.status} — ${await r.text().then(t=>t.slice(0,200))}`);
-    predictData=await r.json();
-  }catch(e){clearInterval(timerInterval);throw new Error(`Errore durante l'analisi del brano.\n\nDettaglio tecnico: ${e.message}`);}
-
-  pill("p-ai","done");pill("p-dec","on");
-  setSt("Preparazione delle tracce…","Ottimizzazione audio in corso",false,82);
-
-  const outputs=predictData?.data;
-  if(!outputs?.length)throw new Error("Il server non ha restituito audio. Riprova con un file diverso.");
-
-  const stemOrder=["drums","bass","vocals","other"];
-  const bufMap={};
-  // Decodifica SEQUENZIALE — evita picchi di RAM che crashano il browser
-  for(let i=0;i<outputs.length;i++){
-    const out=outputs[i],stemId=stemOrder[i]||`stem_${i}`;
-    setSt(`Preparazione traccia ${i+1} di ${outputs.length}…`,"",false,82+i*4);
-    // Piccola pausa tra decodifiche per non bloccare il thread UI
-    if(i>0) await new Promise(r=>setTimeout(r,80));
-    let url=null;
-    if(typeof out==="string")url=out;
-    else if(out?.url)url=out.url;
-    else if(out?.name)url=`${spaceUrl}/file=${out.name}`;
-    try{
-      let ab;
-      if(out?.data?.startsWith("data:")){
-        const b64=out.data.split(",")[1],bin=atob(b64),u8=new Uint8Array(bin.length);
-        for(let j=0;j<bin.length;j++)u8[j]=bin.charCodeAt(j);ab=u8.buffer;
-      }else if(url){const resp=await fetch(url);if(!resp.ok)throw new Error(`HTTP ${resp.status}`);ab=await resp.arrayBuffer();}
-      else continue;
-      bufMap[stemId]=await ctx.decodeAudioData(ab);
-      ab=null; // libera subito il buffer grezzo
-    }catch(e){console.warn(`Traccia ${stemId}:`,e)}
-  }
-  if(!Object.keys(bufMap).length)throw new Error("Nessuna traccia elaborata. Prova con un file WAV o un brano più corto.");
-  pill("p-dec","done");setSt("Tracce pronte!","",false,100);
-  await new Promise(r=>setTimeout(r,400));
-  return bufMap;
+  pill("p-connect","done");pill("p-upload","done");pill("p-ai","done");pill("p-dec","done");
+  setSt("Tracce pronte!","",false,100);
+  await new Promise(r=>setTimeout(r,350));
+  return bufs;
 }
 
 // ── Build mixer — "accende" il mixer ─────────────────────────────────────────
