@@ -390,6 +390,21 @@ body{padding:18px 10px 30px}.app{gap:12px}.header{padding:8px 0 16px}
 .time-display{font-size:1.45rem;min-width:76px}#transport{gap:8px}
 .tbn{height:38px;padding:0 11px;font-size:12px}.tbn.icon-btn{width:38px}
 }
+
+/* inLoop brand lockup + clean processing status */
+.header{justify-content:center}
+.logo{display:flex;justify-content:center;width:100%;text-align:center}
+.brand-lockup{display:inline-flex;align-items:center;justify-content:center;gap:13px;color:#f7f9fc;text-decoration:none}
+.brand-lockup img{width:49px;height:49px;object-fit:contain}
+.brand-lockup h1{display:inline-flex;align-items:baseline;font-size:clamp(32px,6vw,43px);letter-spacing:-.065em;line-height:1}
+.brand-lockup .brand-in{font-weight:400}.brand-lockup .brand-stem{font-weight:800}
+.logo-sub{display:none}
+.progress-meta{font-size:11px;color:#8995a5;text-align:right;font-variant-numeric:tabular-nums;margin-top:-3px}
+.steps{gap:7px}.pill{font-size:10px;letter-spacing:.015em}
+.studio-footer{border-top:1px solid rgba(255,255,255,.09);padding:22px 0 16px;text-align:center;margin-top:4px;font-size:12px;letter-spacing:0;color:#778292;text-transform:none}
+.studio-footer a{color:#aeb8c7;text-decoration:none;transition:color .2s}.studio-footer a:hover{color:#35e0c1}
+@media(max-width:600px){.brand-lockup{gap:10px}.brand-lockup img{width:40px;height:40px}.brand-lockup h1{font-size:36px}.progress-meta{font-size:10px}}
+
 </style>
 </head>
 <body>
@@ -398,8 +413,10 @@ body{padding:18px 10px 30px}.app{gap:12px}.header{padding:8px 0 16px}
   <!-- Header -->
   <div class="header">
     <div class="logo">
-      <h1><span class="brand-in">in</span><span class="brand-stem">Stem</span></h1>
-      <div class="logo-sub">Separa il brano. Ascolta ogni dettaglio.</div>
+      <a class="brand-lockup" href="https://www.batterista.online" target="_blank" rel="noreferrer" aria-label="Batterista Online">
+        <img src="https://d1yei2z3i6k35z.cloudfront.net/11429636/698daa5c1a7f6_BO_logo_2022_transp.png" alt="Batterista Online"/>
+        <h1><span class="brand-in">in</span><span class="brand-stem">Stem</span></h1>
+      </a>
     </div>
     <div class="header-right">
       <span style="color:var(--neutral-600)">Prodotto da</span> <a href="https://batterista.online" target="_blank">batterista.online</a>
@@ -441,11 +458,12 @@ body{padding:18px 10px 30px}.app{gap:12px}.header{padding:8px 0 16px}
         <div id="s-file" style="font-size:11px;color:var(--neutral-600);margin-left:auto;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div>
       </div>
       <div class="prog-track"><div class="prog-fill slide" id="prog"></div></div>
+      <div class="progress-meta" id="progress-meta">Stima indicativa: in attesa di avvio</div>
       <div class="steps">
-        <div class="pill" id="p-connect">🔗 Avvio</div>
-        <div class="pill" id="p-upload">📤 Invio brano</div>
-        <div class="pill" id="p-ai">🎵 Analisi</div>
-        <div class="pill" id="p-dec">✨ Preparazione</div>
+        <div class="pill" id="p-connect">Connessione</div>
+        <div class="pill" id="p-upload">Caricamento</div>
+        <div class="pill" id="p-ai">Separazione</div>
+        <div class="pill" id="p-dec">Preparazione</div>
       </div>
     </div>
 
@@ -494,15 +512,7 @@ body{padding:18px 10px 30px}.app{gap:12px}.header{padding:8px 0 16px}
     <span id="export-toast-msg">Preparazione file…</span>
   </div>
 
-  <footer>
-    <p>inStem · uno strumento gratuito</p>
-    <div class="flinks">
-      <a href="https://batterista.online" target="_blank">www.batterista.online</a>
-      <span style="color:var(--neutral-600)">•</span>
-      <a id="footer-email" href="#"></a>
-    </div>
-    
-  </footer>
+  <footer class="studio-footer">inStem - uno strumento gratuito prodotto da <a href="https://www.batterista.online" target="_blank" rel="noreferrer">Batterista Online</a></footer>
 </div>
 
 <script>
@@ -674,12 +684,17 @@ async function separateStems(file){
   const aiStart=Date.now();
   const phases=["Analisi della struttura ritmica…","Isolamento della batteria…","Isolamento del basso…","Isolamento della voce…","Isolamento degli strumenti…","Rifinitura delle tracce…","Ancora un momento…"];
   let phaseIdx=0;
-  const timerInterval=setInterval(()=>{
-    const el=Math.floor((Date.now()-aiStart)/1000),m=Math.floor(el/60),s=el%60;
-    $("s-sub").textContent=`${phases[phaseIdx%phases.length]} — ${m>0?m+"m "+s+"s":s+"s"} trascorsi`;
+  const updateAiProgress=()=>{
+    const el=Math.floor((Date.now()-aiStart)/1000),m=Math.floor(el/60),sec=el%60;
+    const elapsed=m>0?m+"m "+String(sec).padStart(2,"0")+"s":sec+"s";
+    $("s-sub").textContent=phases[phaseIdx%phases.length]+" — "+elapsed+" trascorsi";
+    const estimate=Math.min(90,Math.round(5+85*(1-Math.exp(-el/210))));
+    $("progress-meta").textContent="Stima indicativa: "+estimate+"% · "+elapsed+" trascorsi";
+    const p=$("prog");p.classList.remove("slide");p.style.width=estimate+"%";
     phaseIdx++;
-    const p=$("prog");p.classList.remove("slide");p.style.width=Math.min(75,(el/120)*75)+"%";
-  },4000);
+  };
+  updateAiProgress();
+  const timerInterval=setInterval(updateAiProgress,1000);
 
   let predictData;
   try{
@@ -693,7 +708,8 @@ async function separateStems(file){
   }catch(e){clearInterval(timerInterval);throw new Error(`Errore durante l'analisi del brano.\n\nDettaglio tecnico: ${e.message}`);}
 
   pill("p-ai","done");pill("p-dec","on");
-  setSt("Preparazione delle tracce…","Ottimizzazione audio in corso",false,82);
+  setSt("Preparazione delle tracce…","Ottimizzazione audio in corso",false,92);
+  $("progress-meta").textContent="Separazione completata · preparo i file audio";
 
   const outputs=predictData?.data;
   if(!outputs?.length)throw new Error("Il server non ha restituito audio. Riprova con un file diverso.");
@@ -703,7 +719,8 @@ async function separateStems(file){
   // Decodifica SEQUENZIALE — evita picchi di RAM che crashano il browser
   for(let i=0;i<outputs.length;i++){
     const out=outputs[i],stemId=stemOrder[i]||`stem_${i}`;
-    setSt(`Preparazione traccia ${i+1} di ${outputs.length}…`,"",false,82+i*4);
+    setSt(`Preparazione traccia ${i+1} di ${outputs.length}…`,"",false,92+i*2);
+    $("progress-meta").textContent=`Preparazione file audio: ${i+1} di ${outputs.length}`;
     // Piccola pausa tra decodifiche per non bloccare il thread UI
     if(i>0) await new Promise(r=>setTimeout(r,80));
     let url=null;
