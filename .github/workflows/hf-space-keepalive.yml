@@ -23,7 +23,7 @@ jobs:
           URL="https://geenopizza-abcdstem.hf.space/"
           echo "Controllo Hugging Face Space: $URL"
 
-          for attempt in $(seq 1 10); do
+          for attempt in $(seq 1 6); do
             CODE=$(curl -L -sS -o /tmp/hf-response.txt -w "%{http_code}" --max-time 25 "$URL" || true)
             echo "Tentativo $attempt: HTTP ${CODE:-nessuna risposta}"
 
