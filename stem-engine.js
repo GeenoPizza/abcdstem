@@ -6,7 +6,10 @@
  * Model: StemSplitio/htdemucs-onnx (MIT)
  * Runtime/demo approach: StemSplit/demucs-onnx (MIT)
  */
-import * as ort from "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.18.0/dist/ort.min.mjs";
+import * as ort from "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.18.0/dist/esm/ort.min.js";
+
+// The ESM bundle lives in /dist/esm, while the matching WASM binaries live in /dist.
+ort.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.18.0/dist/";
 
 const MODEL_URL = "https://huggingface.co/StemSplitio/htdemucs-onnx/resolve/main/htdemucs_fp16weights.onnx";
 const MODEL_KEY = "htdemucs_fp16weights_v1";
