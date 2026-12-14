@@ -451,19 +451,10 @@ body{padding:18px 10px 30px}.app{gap:12px}.header{padding:8px 0 16px}
   #transport-right .solo-ban{grid-column:1/-1;justify-self:start;}
 }
 
-/* Batterista Online Tools switcher */
-.bo-tools-switcher{position:relative;display:inline-flex;align-items:center;flex:0 0 auto;z-index:1000}
-.bo-tools-switcher-btn{width:36px;height:36px;min-width:36px;min-height:36px;padding:0!important;display:grid;place-items:center;border:1px solid rgba(255,255,255,.13)!important;border-radius:11px!important;background:rgba(255,255,255,.055)!important;color:#e8edf5;opacity:.82;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);cursor:pointer}
-.bo-tools-switcher-btn:hover,.bo-tools-switcher-btn[aria-expanded="true"]{opacity:1;background:rgba(255,255,255,.11)!important;border-color:rgba(255,255,255,.24)!important}
-.bo-tools-dots{display:grid;grid-template-columns:repeat(2,5px);grid-template-rows:repeat(2,5px);gap:3px}
-.bo-tools-dots i{display:block;width:5px;height:5px;border-radius:50%;background:currentColor}
-.bo-tools-switcher-menu{position:absolute;right:0;top:calc(100% + 9px);width:190px;padding:6px;border:1px solid rgba(255,255,255,.13);border-radius:13px;background:rgba(17,20,25,.97);box-shadow:0 14px 36px rgba(0,0,0,.42);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.bo-tools-switcher-menu[hidden]{display:none}
-.bo-tools-switcher-menu a{display:flex;align-items:center;min-height:39px;padding:0 11px;border-radius:8px;color:#dce2eb!important;text-decoration:none;font-family:inherit;font-size:13px;font-weight:500;line-height:1.2;letter-spacing:0;white-space:nowrap}
-.bo-tools-switcher-menu a:hover{background:rgba(255,255,255,.08);color:#fff!important}
-.bo-tools-switcher-menu a[data-app].is-current{display:none}
-@media(max-width:420px){.bo-tools-switcher-btn{width:34px;height:34px;min-width:34px;min-height:34px}.bo-tools-switcher-menu{width:184px}}
 
+/* Return link to Batterista Online Tools */
+.bo-tools-back{display:block;width:max-content;max-width:100%;margin:28px auto 18px;padding:8px 12px;color:rgba(190,201,216,.68)!important;text-decoration:none!important;font:500 12px/1.4 inherit;letter-spacing:.01em;opacity:.82;transition:opacity .18s ease,color .18s ease}
+.bo-tools-back:hover{opacity:1;color:#e5edf7!important}
 </style>
 </head>
 <body>
@@ -478,19 +469,7 @@ body{padding:18px 10px 30px}.app{gap:12px}.header{padding:8px 0 16px}
       </a>
     </div>
     
-<div class="bo-tools-switcher" data-current="instem">
-  <button class="bo-tools-switcher-btn" type="button" aria-label="Apri menu strumenti" aria-expanded="false">
-    <span class="bo-tools-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-  </button>
-  <nav class="bo-tools-switcher-menu" aria-label="Navigazione Batterista Online" hidden>
-    <a href="https://www.batterista.online/" target="_self">Homepage</a>
-    <a href="https://www.batterista.online/tools" target="_self">Hub Tools</a>
-    <a data-app="pocketclick" href="https://geenopizza.github.io/pocketclick/">Pocket Click</a>
-    <a data-app="inloop" href="https://abcd-audio-practice.vercel.app/">inLoop</a>
-    <a data-app="instem" href="https://abcdstem.batterista.online/">inStem</a>
-    <a data-app="quickchart" href="https://www.batterista.online/quickchart">QuickChart</a>
-  </nav>
-</div>
+
   </div>
 
   <!-- Session banner -->
@@ -1384,27 +1363,7 @@ initUI();
 checkSession();
 </script>
 
-<script>
-(function(){
-  document.querySelectorAll('.bo-tools-switcher').forEach(function(root){
-    var button=root.querySelector('.bo-tools-switcher-btn');
-    var menu=root.querySelector('.bo-tools-switcher-menu');
-    if(!button||!menu)return;
-    var current=root.getAttribute('data-current');
-    var currentLink=menu.querySelector('[data-app="'+current+'"]');
-    if(currentLink){currentLink.classList.add('is-current');currentLink.setAttribute('aria-current','page');}
-    function close(){menu.hidden=true;button.setAttribute('aria-expanded','false');}
-    button.addEventListener('click',function(event){
-      event.stopPropagation();
-      var opening=menu.hidden;
-      menu.hidden=!opening;
-      button.setAttribute('aria-expanded',opening?'true':'false');
-    });
-    menu.addEventListener('click',function(event){event.stopPropagation();});
-    document.addEventListener('click',close);
-    document.addEventListener('keydown',function(event){if(event.key==='Escape')close();});
-  });
-})();
-</script>
+
+<a class="bo-tools-back" href="https://www.batterista.online/tools">← Torna ai Tools</a>
 </body>
 </html>
