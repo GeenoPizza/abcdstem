@@ -452,9 +452,9 @@ body{padding:18px 10px 30px}.app{gap:12px}.header{padding:8px 0 16px}
 }
 
 
-/* Return link to Batterista Online Tools */
-.bo-tools-back{display:block;width:max-content;max-width:100%;margin:28px auto 18px;padding:8px 12px;color:rgba(190,201,216,.68)!important;text-decoration:none!important;font-family:inherit;font-size:12px;font-weight:500;line-height:1.4;letter-spacing:.01em;opacity:.82;transition:opacity .18s ease,color .18s ease}
-.bo-tools-back:hover{opacity:1;color:#e5edf7!important}
+/* Tools navigation button */
+.bo-tools-back{display:inline-flex;align-items:center;justify-content:center;margin-top:11px;padding:9px 15px;border:1px solid rgba(93,218,157,.28);border-radius:11px;background:linear-gradient(135deg,rgba(93,218,157,.13),rgba(93,218,157,.06));color:#baf0d2!important;text-decoration:none!important;font-family:inherit;font-size:12px;font-weight:650;line-height:1.2;letter-spacing:.01em;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+.bo-tools-back:hover{background:rgba(93,218,157,.2);border-color:rgba(93,218,157,.48);color:#effff5!important;transform:translateY(-1px)}
 </style>
 </head>
 <body>
@@ -573,7 +573,7 @@ body{padding:18px 10px 30px}.app{gap:12px}.header{padding:8px 0 16px}
     <span id="export-toast-msg">Preparazione file…</span>
   </div>
 
-  <footer class="studio-footer">inStem - uno strumento gratuito prodotto da <a href="https://www.batterista.online" target="_blank" rel="noreferrer">Batterista Online</a></footer>
+  <footer class="studio-footer">inStem - uno strumento gratuito prodotto da <a href="https://www.batterista.online" target="_blank" rel="noreferrer">Batterista Online</a><br><a class="bo-tools-back" href="https://www.batterista.online/tools">← Torna ai Tools</a></footer>
 </div>
 
 <script>
@@ -1363,7 +1363,5 @@ initUI();
 checkSession();
 </script>
 
-
-<a class="bo-tools-back" href="https://www.batterista.online/tools">← Torna ai Tools</a>
 </body>
 </html>
