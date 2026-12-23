@@ -1363,5 +1363,55 @@ initUI();
 checkSession();
 </script>
 
+
+<style id="bo-terms-style">
+#bo-terms-overlay{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(3,7,12,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-family:inherit}
+#bo-terms-overlay[hidden]{display:none!important}
+#bo-terms-overlay .bo-terms-card{width:min(100%,440px);padding:26px 24px 22px;border:1px solid rgba(92,218,199,.28);border-radius:22px;background:linear-gradient(155deg,#17232b 0%,#10161d 72%);box-shadow:0 24px 90px rgba(0,0,0,.55);color:#edf4f4}
+#bo-terms-overlay .bo-terms-kicker{margin:0 0 10px;color:#55dfc5;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+#bo-terms-overlay h2{margin:0 0 12px;color:#fff;font-size:clamp(22px,6vw,27px);line-height:1.12;font-weight:800;letter-spacing:-.035em}
+#bo-terms-overlay .bo-terms-intro{margin:0 0 15px;color:#c5d0d2;font-size:14px;line-height:1.55}
+#bo-terms-overlay ul{margin:0 0 17px;padding-left:19px;color:#dce5e6;font-size:13px;line-height:1.55}
+#bo-terms-overlay li{padding-left:3px;margin:7px 0}
+#bo-terms-overlay .bo-terms-foot{margin:0 0 17px;color:#8f9fa3;font-size:11px;line-height:1.45}
+#bo-terms-overlay .bo-terms-accept{display:block;width:100%;min-height:48px;border:0;border-radius:12px;background:linear-gradient(100deg,#35e0c1,#49a8ff);color:#071414;font:800 13px/1 inherit;letter-spacing:.07em;cursor:pointer}
+#bo-terms-overlay .bo-terms-accept:active{transform:scale(.99)}
+@media(max-width:480px){#bo-terms-overlay{padding:16px}#bo-terms-overlay .bo-terms-card{padding:23px 20px 19px;border-radius:19px}}
+</style>
+<div id="bo-terms-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="bo-terms-title">
+  <div class="bo-terms-card">
+    <p class="bo-terms-kicker">Batterista Online · Condizioni d'uso</p>
+    <h2 id="bo-terms-title">Prima di iniziare</h2>
+    <p class="bo-terms-intro">Per utilizzare questo strumento, leggi e accetta queste condizioni:</p>
+    <ul>
+      <li>Utilizza solo contenuti che hai creato o per i quali possiedi le autorizzazioni necessarie.</li>
+      <li>Se carichi o inserisci audio, testi, partiture o altri materiali di terzi, sei responsabile dei relativi diritti e del loro utilizzo.</li>
+      <li>Non utilizzare lo strumento per violare diritti d'autore o altri diritti di terzi.</li>
+    </ul>
+    <p class="bo-terms-foot">La tua scelta viene salvata su questo browser e non ti verrà chiesto di accettare nuovamente a ogni visita.</p>
+    <button class="bo-terms-accept" id="bo-terms-accept" type="button">ACCETTO E CONTINUA</button>
+  </div>
+</div>
+<script id="bo-terms-script">
+(function(){
+  var key='bo_tools_terms_v1';
+  var overlay=document.getElementById('bo-terms-overlay');
+  var accept=document.getElementById('bo-terms-accept');
+  if(!overlay||!accept)return;
+  var accepted=false;
+  try{accepted=localStorage.getItem(key)==='accepted';}catch(e){}
+  if(!accepted){
+    overlay.hidden=false;
+    document.documentElement.style.overflow='hidden';
+    accept.focus({preventScroll:true});
+  }
+  accept.addEventListener('click',function(){
+    try{localStorage.setItem(key,'accepted');}catch(e){}
+    overlay.hidden=true;
+    document.documentElement.style.overflow='';
+  });
+})();
+</script>
+
 </body>
 </html>
